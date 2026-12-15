@@ -1,4 +1,4 @@
-# How we built /dev/sts3215 (draft)
+# Ghost in the Servo: how we built /dev/sts3215 (draft)
 
 *A build diary for a QNX servo-bus driver, written with no robot on the desk. For the step-by-step version with
 exercises, see [CODELAB.md](CODELAB.md). For what is simulated and what is untested on hardware, see the README's

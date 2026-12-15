@@ -1,6 +1,6 @@
-# /dev/sts3215
+# Ghost in the Servo
 
-**A QNX 8.0 resource manager that owns an SO-101 robot arm's servo bus and refuses three unsafe states
+`/dev/sts3215`: **a QNX 8.0 resource manager that owns an SO-101 robot arm's servo bus and refuses three unsafe states
 that SO-101 owners have reported on real arms.**
 
 **Runs on:** QNX 8.0 x86_64 in QEMU, built with `qcc`, against a simulated STS3215 servo bus.
@@ -39,7 +39,7 @@ stalled joint      #5372    unsafe 3/3                     unsafe 0/3     (polic
 policy still pushing #5372  unsafe 3/3                     unsafe 0/3     (policy alive, heartbeating)
 normal moves                goals reached 3/3              goals reached 3/3
 ```
-Re-run on the final driver after the fuzzing fixes: `results/current-driver/` (same counts in every row).
+The final driver's run, from a fresh clone: `results/current-driver/` (same counts in every row as the earlier runs).
 Also checked in the same image:
 - an ordinary client (uid 100) gets `Permission denied` on the raw bus device
 - the driver drops to uid 99 after start-up, and a uid-100 client cannot kill it

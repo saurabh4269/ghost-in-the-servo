@@ -1,10 +1,10 @@
-# /dev/sts3215: first hardware session (Raspberry Pi 5 + SO-101)
+# Ghost in the Servo (/dev/sts3215): first hardware session (Raspberry Pi 5 + SO-101)
 
 Status: **not run on hardware yet.** Every command below has been run inside QNX 8.0 in QEMU against the STS3215
 simulator (`python demo/run_qemu.py --mode rehearse`, transcript in `results/rehearsal.txt`). The "Expected output"
 column quotes that transcript, except where a step only exists on hardware (marked *hw only*). Steps 6.8 and 6.9
 were added after the rehearsal: 6.8 quotes the host harness (`tests/test_driver_edges.py`, same driver core) and 6.9
-quotes the guarded QEMU run (`results/current-driver/badmsg-recheck.txt`). Work top to bottom.
+quotes the guarded QEMU run (`results/current-driver/summary.txt`). Work top to bottom.
 For each step, paste the actual output and PASS/FAIL into `STATUS.md`.
 
 ## First 10 minutes on the bench (one page)

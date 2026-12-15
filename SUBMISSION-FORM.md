@@ -1,10 +1,10 @@
-# Devpost submission form: draft text for /dev/sts3215
+# Devpost submission form: draft text for Ghost in the Servo
 
 Paste-ready text for each field. Every number here is in `results/` or `sim/REPLAY-REPORT.txt`. No QNX timing or
 performance figures (SDP licence §4.6(i)). Fill in `<repo URL>` and `<YouTube URL>` when they exist.
 
 ## Project name
-/dev/sts3215
+Ghost in the Servo
 
 ## Elevator pitch (max 200 characters)
 A QNX driver that is the only way to reach a robot arm's servo bus, and refuses three unsafe states LeRobot users

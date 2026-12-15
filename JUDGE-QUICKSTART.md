@@ -1,4 +1,4 @@
-# Judge quickstart (5 minutes)
+# Ghost in the Servo: judge quickstart (5 minutes)
 
 **What this is:** `/dev/sts3215`, a QNX 8.0 resource manager that is the only process allowed to open an SO-101
 arm's servo bus. It refuses three unsafe states that LeRobot users reported on real arms (#5324, #3585, #5372).
@@ -16,14 +16,13 @@ It runs on QNX 8.0 x86_64 in QEMU against a simulated STS3215 bus. It has **not*
 | Does the driver stop the three faults in QNX? | `results/current-driver/summary.txt` | Unguarded: `unsafe 3/3` for hidden_turn, goal_torque_off, stall, stall_push. Guarded: `unsafe 0/3` on all five scenarios, and `normal` reaches its goals in both runs. |
 | Who decides "unsafe"? | the same file, plus `demo/run_qemu.py` | The simulator's physics ground truth (`truth` world command), never the driver's own view. |
 | Is the simulator faithful to the issues? | `sim/REPLAY-REPORT.txt`, `sim/test_issue_replay.py` | The issue authors' hardware readings next to the simulator's, e.g. #5324 `sim (2547, 6643)` vs `issue (2548, 6644)`. |
-| Does it survive bad clients? | `results/current-driver/badmsg-recheck.txt` | `malformed client messages refused, driver still answering: True`. |
+| Does it survive bad clients? | `results/current-driver/summary.txt` | `malformed client messages refused, driver still answering: True` and `8 clients racing for CLAIM, exactly one wins: True`. |
 | QNX features doing real work? | the last lines of `summary.txt` | `raw bus denied to uid 100: True`, `driver runs as non-root: True`, `uid 100 client cannot kill it: True`, `driver SIGKILL under slm: ... -> PASS`. |
 | Do the tests pass? | `results/tests-last-run.txt` | `73 passed` from a fresh clone. |
 | Raw guest consoles | `results/current-driver/guarded.log`, `unguarded.log`; older runs in `results/*.log` | The driver's own lines: `hidden turn count: present 2120, extended 6216 (diff 4096)` then `turn count cleared` (#5324), refusals `EPERM GOAL_TORQUE_OFF` (#3585) and `EAGAIN JOINT_STALLED` (#5372). |
 
-`summary.txt` contains one `False` on the "malformed client messages" line. Its header explains it: the check
-itself expected the wrong errno (ENOSYS; QNX `devctl()` reports ENOTTY). The check was fixed and re-run, and
-`badmsg-recheck.txt` shows `True`.
+`results/current-driver/` is one `run_qemu.py --trials 3` run of the final driver from a fresh clone; its traces
+(`trace-*.jsonl.gz`) are what the arcade UI (`ui/v2/`) replays.
 
 ## Minute 3: run it on any Mac or Linux box (no QNX needed)
 

@@ -1,11 +1,11 @@
-# make test from a fresh clone of commit 2164eb8, 2026-12-15, outside the hackathon tree (no shared/), env -i,
+# make test from a fresh clone of commit b4d329c, 2026-12-15, outside the hackathon tree (no shared/), env -i,
 # macOS stock python3 (3.9.6), fresh venv from requirements.txt. Suite durations removed (no timing figures).
 build/host/test_codec && build/host/test_privdrop && build/host/test_bus && build/host/test_devctl && .venv/bin/python -m pytest sim tests -q -p no:cacheprovider
 codec: all passed
 privdrop: all passed
 bus: all passed
 devctl: all passed (8 commands at every boundary, 2000000 random, 499071 unknown dcmds)
-71 passed
+73 passed
 
 # per-test (pytest -v)
 sim/test_issue_replay.py::test_5324_clean_start_normal_equals_extended PASSED
@@ -31,6 +31,7 @@ sim/test_issue_replay.py::test_lock_register_writable_by_anyone PASSED
 sim/test_issue_replay.py::test_eeprom_persists_only_with_lock0 PASSED
 sim/test_issue_replay.py::test_protocol_sync_read_order_and_bad_checksum PASSED
 tests/test_driver_edges.py::test_heartbeat_missed_applies_hold PASSED
+tests/test_driver_edges.py::test_devctl_claim_cannot_turn_the_heartbeat_off PASSED
 tests/test_driver_edges.py::test_heartbeat_kept_keeps_control PASSED
 tests/test_driver_edges.py::test_fd_close_applies_hold PASSED
 tests/test_driver_edges.py::test_torque_off_right_after_goal_stays_off PASSED
@@ -42,6 +43,7 @@ tests/test_driver_edges.py::test_servo_lost_mid_goal PASSED
 tests/test_driver_edges.py::test_two_clients_race_for_control PASSED
 tests/test_driver_edges.py::test_torque_off_during_a_move PASSED
 tests/test_driver_edges.py::test_torque_switched_on_behind_the_hosts_back_is_switched_off PASSED
+tests/test_driver_edges.py::test_servo_cuts_its_own_torque PASSED
 tests/test_driver_edges.py::test_goal_outside_limits_refused_and_never_sent PASSED
 tests/test_driver_edges.py::test_goal_step_limit PASSED
 tests/test_driver_edges.py::test_torque_on_refused_while_joint_rests_outside_limits PASSED

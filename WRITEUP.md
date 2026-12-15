@@ -1,4 +1,4 @@
-# /dev/sts3215: a QNX driver that refuses unsafe servo states
+# Ghost in the Servo: /dev/sts3215, a QNX driver that refuses unsafe servo states
 
 **Category:** Low-level Software · **Target:** QNX 8.0, x86_64, running in QEMU, built with `qcc`
 (`-Vgcc_ntox86_64`) · **Also builds for:** aarch64le (`-Vgcc_ntoaarch64le`), for a Raspberry Pi 5 + SO-101 arm.
@@ -92,7 +92,7 @@ driver was run again the same way (`results/current-driver/`): the same counts i
 Also checked in the same image:
 - A uid-100 client gets `Permission denied` on the raw bus, and can't kill the driver, which runs as uid 99.
 - Malformed client messages (truncated devctls, an unknown command, an oversized write, random lines and devctls)
-  are refused and the driver keeps answering (`sts_demo -m badmsg`, `results/current-driver/badmsg-recheck.txt`).
+  are refused and the driver keeps answering (`sts_demo -m badmsg`, `results/current-driver/summary.txt`).
 - SIGKILL the driver while the arm holds torque: `slm` restarts it, it adopts the torque state, and the arm moves
   0 ticks.
 

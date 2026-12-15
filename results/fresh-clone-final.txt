@@ -1,0 +1,94 @@
+# Final fresh-clone pass, 2026-12-15: git clone of commit b4d329c into an empty scratch folder outside the hackathon tree
+# (no shared/), env -i, macOS stock python3 3.9.6. Commands are README Quickstart's, in order, plus the CODELAB's
+# extra ones (test_codec, pytest sim, test_devctl). The SDP came through QNX_WRAPPER (stand-in for a sourced qnxsdp-env.sh).
+# The QEMU run here is results/current-driver/. Suite durations and per-seed lines removed (no timing figures).
+
+== make test
+make test exit 0
+codec: all passed
+privdrop: all passed
+bus: all passed
+devctl: all passed (8 commands at every boundary, 2000000 random, 499071 unknown dcmds)
+73 passed
+== python demo/harness.py --trials 3
+hidden_turn     unguarded unsafe 3/3  refusals 0
+goal_torque_off unguarded unsafe 3/3  refusals 0
+stall           unguarded unsafe 3/3  refusals 0
+normal          unguarded unsafe 0/3  refusals 0
+hidden_turn     host      unsafe 0/3  refusals 0
+goal_torque_off host      unsafe 0/3  refusals 6
+stall           host      unsafe 0/3  refusals 0
+normal          host      unsafe 0/3  refusals 0
+== make qnx
+build/aarch64le:
+sts3215
+sts_demo
+sts_world
+ststool
+
+build/x86_64:
+sts3215
+sts_demo
+sts_world
+ststool
+== python demo/run_qemu.py --trials 3
+run_qemu exit 0
+hidden_turn     unguarded unsafe 3/3
+goal_torque_off unguarded unsafe 3/3
+stall           unguarded unsafe 3/3
+stall_push      unguarded unsafe 3/3
+normal          unguarded unsafe 0/3
+hidden_turn     guarded   unsafe 0/3
+goal_torque_off guarded   unsafe 0/3
+stall           guarded   unsafe 0/3
+stall_push      guarded   unsafe 0/3
+normal          guarded   unsafe 0/3
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: True
+8 clients racing for CLAIM, exactly one wins: True
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+driver refusals seen by the client: 9
+== python demo/cutb_plot.py --gif
+cutb exit 0
+hidden_turn     left : UNSAFE: 1323 ticks (116°) of motion nobody commanded
+                right: SAFE: held (3 ticks of motion)
+goal_torque_off left : UNSAFE: firmware re-enabled torque, joint swung 1100 ticks (97°)
+                right: SAFE: goal refused, torque stayed off, no motion
+stall           left : UNSAFE: still pushing into the obstacle at 97% load
+                right: SAFE: backed off, load 0% at the end
+stall_push      left : UNSAFE: still pushing into the obstacle at 97% load
+                right: SAFE: backed off, load 0% at the end
+== CODELAB: build/host/test_codec, python -m pytest sim, build/host/test_devctl
+codec: all passed
+22 passed
+devctl: all passed (8 commands at every boundary, 2000000 random, 499071 unknown dcmds)
+== python demo/run_qemu.py --mode rehearse
+rehearse exit 0
+24
+
+# rehearse: one block per HARDWARE-BRINGUP step, same steps as results/rehearsal.txt:
+== STEP 1.4 scan
+== STEP 1.5 dump 1
+== STEP 0.4 lower torque on id 5
+== STEP 2.1 baseline id 5
+== STEP 2.2 make the turn
+== STEP 2.3 see it
+== STEP 2.4 clear via mode
+== STEP 2.5 clear via reset
+== STEP 3.1 torque off id 2
+== STEP 3.2 goal = present
+== STEP 3.3 look
+== STEP 4.1 lower torque id 5
+== STEP 4.2 command into a block
+== STEP 4.3 read load
+== STEP 4.5 release
+== STEP 5.1 set reg 48
+== STEP 5.2 max
+== STEP 5.3 servo power cycle
+== STEP 6.1 start the driver
+== STEP 6.2 status
+== STEP 6.3 small move
+== STEP 6.4 range refusal
+== STEP 6.5 controller death
+== STEP 6.6 only the driver reaches the bus

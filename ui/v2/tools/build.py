@@ -2,10 +2,12 @@
 """Build the v2 arcade UI's feed and arm renders from a recorded run. Nothing is typed by hand.
 
 Inputs (the same files the current visual reads, demo/cutb_plot.py and demo/scoreboard.py):
-  results/trace-{unguarded,guarded}.jsonl.gz        simulator ground truth, written by sim --trace during run_qemu.py
-  results/trace-push-{unguarded,guarded}.jsonl.gz   same, for the stall_push boots
-  results/current-driver/summary.txt                per-scenario counts of the final-driver QEMU run (scoreboard)
-  results/qemu-guarded.log, qemu-push-guarded.log   driver's own console lines (small print only)
+  --run results/current-driver (default): one complete run_qemu.py --trials 3 run of the current driver:
+      trace-{unguarded,guarded}.jsonl.gz   simulator ground truth (sim --trace), every scenario
+      guarded.log                          the driver's own console lines (small print only)
+      summary.txt                          per-scenario counts (scoreboard)
+  If the run has no traces, the older split layout is used: results/trace-*.jsonl.gz (the film's run),
+  results/trace-push-*.jsonl.gz (the stall_push boots), results/qemu-guarded.log, qemu-push-guarded.log.
 
 Outputs:
   ui/v2/data/feed.js        window.FEED: per fault, both runs of one seed sampled from the trace, verdict facts
@@ -266,15 +268,26 @@ def sign_for(left, jid):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--summary", default=os.path.join(ROOT, "results/current-driver/summary.txt"))
+    ap.add_argument("--run", default="results/current-driver",
+                    help="one complete run_qemu.py run: trace-{unguarded,guarded}.jsonl.gz, guarded.log, summary.txt. "
+                         "Without its traces, the older split layout in results/ is used (film run + push run)")
+    ap.add_argument("--summary", default=None)
     ap.add_argument("--no-frames", action="store_true")
     a = ap.parse_args()
     res = os.path.join(ROOT, "results")
+    run = os.path.join(ROOT, a.run)
+    a.summary = a.summary or os.path.join(run, "summary.txt")
+    faults = FAULTS
+    if all(os.path.exists(os.path.join(run, f)) for f in ("trace-unguarded.jsonl.gz", "trace-guarded.jsonl.gz",
+                                                          "guarded.log")):
+        rel = os.path.relpath(run, res)
+        faults = [(k, f"{rel}/trace-unguarded", f"{rel}/trace-guarded", f"{rel}/guarded.log") + tuple(rest)
+                  for k, _lt, _rt, _g, *rest in FAULTS]
     frames_dir = os.path.join(V2, "frames")
     os.makedirs(frames_dir, exist_ok=True)
     cache = {}
     feed = {"seed": a.seed, "source": {}, "faults": [], "scoreboard": [], "normal": {}}
-    for key, lt, rt, glog, window, step, speed in FAULTS:
+    for key, lt, rt, glog, window, step, speed in faults:
         L = pick(load_trials(os.path.join(res, lt + ".jsonl.gz")), key, a.seed)
         R = pick(load_trials(os.path.join(res, rt + ".jsonl.gz")), key, a.seed)
         if L["hdr"]["info"] != R["hdr"]["info"]:

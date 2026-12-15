@@ -1,4 +1,4 @@
-# Codelab: a QNX resource manager that refuses unsafe robot-arm commands
+# Ghost in the Servo codelab: a QNX resource manager that refuses unsafe robot-arm commands
 
 **What you'll build:** a QNX 8.0 resource manager, `/dev/sts3215`, that is the only process allowed to talk to a
 robot arm's servo bus. It refuses commands that would move the arm in ways nobody asked for, and it keeps working

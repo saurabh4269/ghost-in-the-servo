@@ -52,6 +52,8 @@ body { color: var(--ink); font-family: var(--px); -webkit-font-smoothing: none; 
 
 /* ------------------------------------------------------------ level */
 .level, .scores { position: absolute; inset: 0; }
+.game-title { position: absolute; left: 0; right: 0; top: 100px; text-align: center; z-index: 2; font-family: var(--vt);
+  font-size: 28px; letter-spacing: 8px; color: var(--pink); text-shadow: 0 0 10px rgba(255,79,170,0.55); }
 .hidden { display: none; }
 .title { position: absolute; left: 0; right: 0; top: 136px; text-align: center; }
 .lv { font-size: 22px; color: var(--yellow); letter-spacing: 4px; text-shadow: 0 0 12px rgba(255,210,63,0.7); }
