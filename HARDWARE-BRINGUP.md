@@ -11,21 +11,22 @@ For each step, paste the actual output and PASS/FAIL into `STATUS.md`.
 
 Goal: in ten minutes, know whether this Pi can talk to all six servos and whether the driver comes up, with no
 torque on and nothing unguarded. Each line points at the full step below. If a line fails, stop, write it in
-`STATUS.md` and use that step's "If FAIL" column. Don't start sections 2-5 until all ten pass.
+`STATUS.md` and use that step's "If FAIL" column. Don't start sections 2-5 until all ten lines pass.
+Abort at any time (servo PSU off) on movement nobody asked for, a hot servo or a smell.
 
-| min | Do | Command | Good looks like |
+| min | Do | Command | PASS if |
 |---|---|---|---|
-| 0 | Make it safe | arm clamped, gripper empty, **servo PSU off**, one named person on the switch (D.7) | everyone agrees who says "stop" |
-| 1 | Binaries are there (0.2) | `ls -l /tmp/sts3215 /tmp/ststool /tmp/sts_demo /tmp/so101.cfg` | 4 files, the 3 programs executable |
-| 1 | USB stack (0.3) | `pidin ar \| grep io-usb-otg` | one `io-usb-otg` line |
-| 2 | Adapter seen (1.1) | plug it in, then `usb -vv` | a device with the adapter's VID:PID; note it |
-| 3 | Serial port (1.2, 1.3) | `devc-serusb -E -F -b1000000 -d vid=0x<vid>,did=0x<pid> &`, `waitfor /dev/serusb1 5`, `stty -a < /dev/serusb1` | `/dev/serusb1` exists, `baud=1000000` |
-| 4 | Servo PSU on, servos answer (1.4) | `R="ststool raw -d /dev/serusb1"; $R scan` | `id 1 answers` ... `id 6 answers`. Fewer than 6: PSU, jumper, then 1.6 |
-| 5 | Replies are clean (1.5) | `$R dump 1` | 16 lines, `Model (reg 3) 777`. "no answer" lines: adapter echo, see 1.5 |
-| 6 | Hidden turn already there? (2.1, read only) | `for i in 1 2 3 4 5 6; do $R pos $i; done` | six lines ending `-> OK`. A `HIDDEN TURN COUNT` line is #5324 on a real arm: note the joint, don't enable torque with `ststool` |
-| 7 | Driver starts (6.1) | `/tmp/sts3215 -d /dev/serusb1 -c /tmp/so101.cfg &`, `waitfor /dev/sts3215/arm 15` | 6 joint lines with model 777, then `sts3215: bus ready` |
-| 8 | Driver's view (6.2) | `cat /dev/sts3215/arm` | `ready=1 simulated=0`, torque 0 on every row, present == extended. A joint min 6 flagged shows extended ≠ present and `TURN_OFFSET`: right, the driver clears it at its first torque-on (2.6) |
-| 9 | Hand the bus back | `slay sts3215`, then `$R ping 1` | the driver is gone and the servo answers: now the unguarded sections may start (lower torque first, 0.4) |
+| 0 | Make it safe (D.7) | arm clamped, gripper empty, **servo PSU off**, one named person on the switch | everyone present can name who says "stop" |
+| 1 | Binaries are there (0.2) | `ls -l /tmp/sts3215 /tmp/ststool /tmp/sts_demo /tmp/so101.cfg` | 4 files listed, the 3 programs with `x` |
+| 1 | USB stack (0.3) | `pidin ar \| grep io-usb-otg` | exactly one `io-usb-otg` line |
+| 2 | Adapter seen (1.1) | plug it in, then `usb -vv` | a device with the adapter's VID:PID (write it down) |
+| 3 | Serial port (1.2, 1.3) | `devc-serusb -E -F -b1000000 -d vid=0x<vid>,did=0x<pid> &`, then `waitfor /dev/serusb1 5`, then `stty -a < /dev/serusb1` | `/dev/serusb1` exists and the `stty` line contains `baud=1000000` |
+| 4 | Servos answer (1.4) | servo PSU on (first check its voltage matches the label on the servos: the 7.4 V and 12 V STS3215 versions need different supplies), then `R="ststool raw -d /dev/serusb1"; $R scan` | `id 1 answers` ... `id 6 answers`, all six. Fewer: PSU, jumper, then 1.6 |
+| 5 | Replies are clean (1.5) | `$R dump 1` | 16 lines, every line has a value, `Model (reg 3) 777` |
+| 6 | Hidden turn already there? (2.1, read only) | `for i in 1 2 3 4 5 6; do $R pos $i; done` | six lines; each ends `-> OK` or `HIDDEN TURN COUNT`. For the latter: note the joint, never enable torque on it with `ststool` |
+| 7 | Driver starts (6.1) | `/tmp/sts3215 -d /dev/serusb1 -c /tmp/so101.cfg &`, then `waitfor /dev/sts3215/arm 15` | 6 joint lines with `model 777`, then `sts3215: bus ready` |
+| 8 | Driver's view (6.2) | `cat /dev/sts3215/arm` | `ready=1` and `simulated=0`; torque `0` on all 6 rows; present == extended, except a joint min 6 flagged, which shows `TURN_OFFSET` (the driver clears it at its first torque-on, 2.6) |
+| 9 | Hand the bus back | `slay sts3215`, then `$R ping 1` | `slay` returns, and `ping 1` answers: only now may the unguarded sections start (lower torque first, 0.4) |
 
 Never run `ststool raw` while `sts3215` is running (minute 9 exists for that reason).
 
@@ -43,7 +44,7 @@ Shorthand used below: `R="ststool raw -d /dev/serusb1"` (add `-b 500000` only if
 
 | # | Step | Command | Expected output | PASS if |
 |---|---|---|---|---|
-| D.1 | Tests | `make test` | `codec: all passed`, `privdrop: all passed`, `bus: all passed`, `devctl: all passed ...`, then `71 passed` | no `FAILED` and no `failed` anywhere in the output |
+| D.1 | Tests | `make test` | `codec: all passed`, `privdrop: all passed`, `bus: all passed`, `devctl: all passed ...`, then `73 passed` | no `FAILED` and no `failed` anywhere in the output |
 | D.2 | Both targets build | `make qnx`, then `ls build/x86_64 build/aarch64le` | each lists `sts3215 sts_demo sts_world ststool` | all 4 files in both directories, no compiler warnings |
 | D.3 | The fault scenarios in QNX | `python demo/run_qemu.py --trials 3` (in the venv: `. .venv/bin/activate`) | per scenario a line such as `hidden_turn  unguarded  unsafe 3/3`; then `raw bus denied to uid 100: True`, `malformed client messages refused, driver still answering: True`, `driver runs as non-root: True \| uid 100 client cannot kill it: True`, and a SIGKILL line ending `-> PASS` | unguarded: hidden_turn, goal_torque_off, stall, stall_push `unsafe 3/3`; guarded: `unsafe 0/3` on all five; every `True`/`PASS` line as shown |
 | D.4 | This checklist's commands | `python demo/run_qemu.py --mode rehearse` | one `== STEP x.y` block per step below, matching the Expected output column (simulator stand-ins: `/dev/ser2` for `/dev/serusb1`, 115200 for 1 Mbps, `sts_world` for the hand and the block) | every block matches |

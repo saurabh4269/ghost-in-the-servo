@@ -123,8 +123,8 @@ int main(int argc, char **argv)
 				gens[c] = 0;
 			} else if (!strncmp(rest, "claimdev", 8)) {
 				/* devctl-style claim: heartbeat always on */
-				struct sts_claim cl = {(uint32_t)atoi(rest + 8), STS_LOSS_HOLD};
-				e = arm_claim(&arm, &gens[c], 1000 + c, &cl, now_ms(), &ref);
+				struct sts_claim cl = {(uint32_t)strtoul(rest + 8, NULL, 10), STS_LOSS_HOLD};
+				e = arm_claim_devctl(&arm, &gens[c], 1000 + c, &cl, now_ms(), &ref);
 			} else {
 				e = arm_text_command(&arm, &gens[c], 1000 + c, rest, now_ms(), &ref);
 			}

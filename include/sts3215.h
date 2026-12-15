@@ -56,11 +56,12 @@ enum sts_reason {
 	STS_R_BUS_ERROR = 8,        /* [EIO]    servo did not answer / bad checksum / servo error bit */
 	STS_R_NOT_CALIBRATED = 9,   /* [ENXIO]  servo EEPROM limits differ from the driver's calibration file */
 	STS_R_BAD_ARG = 10,         /* [EINVAL] malformed request, unknown joint, empty mask */
-	STS_R_FORBIDDEN = 11,       /* [EACCES] raw register access not allowed (e.g. Lock reg 55, EEPROM) */
+	STS_R_FORBIDDEN = 11,       /* [EACCES] reserved: v1 has no raw register access, nothing returns it */
 	STS_R_NOT_READY = 12,       /* [EAGAIN] bus bring-up not finished */
 	STS_R_PRESENT_RANGE = 13,   /* [ERANGE] torque-on refused: joint rests outside [min,max]; the firmware
 	                               would drive it to the clamped limit (lerobot #3585 Test A) */
-	STS_R_OVERLOAD = 14,        /* [EIO]    servo cut its own torque (overload/overheat); torque on again to retry */
+	STS_R_OVERLOAD = 14,        /* [EIO]    goal to a joint whose servo cut its own torque (overload/overheat/power loss);
+	                               torque on again to retry */
 	STS_R__COUNT
 };
 

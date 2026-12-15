@@ -18,7 +18,7 @@ It runs on QNX 8.0 x86_64 in QEMU against a simulated STS3215 bus. It has **not*
 | Is the simulator faithful to the issues? | `sim/REPLAY-REPORT.txt`, `sim/test_issue_replay.py` | The issue authors' hardware readings next to the simulator's, e.g. #5324 `sim (2547, 6643)` vs `issue (2548, 6644)`. |
 | Does it survive bad clients? | `results/current-driver/badmsg-recheck.txt` | `malformed client messages refused, driver still answering: True`. |
 | QNX features doing real work? | the last lines of `summary.txt` | `raw bus denied to uid 100: True`, `driver runs as non-root: True`, `uid 100 client cannot kill it: True`, `driver SIGKILL under slm: ... -> PASS`. |
-| Do the tests pass? | `tests/last-run.txt` | `71 passed` from a fresh clone. |
+| Do the tests pass? | `results/tests-last-run.txt` | `73 passed` from a fresh clone. |
 | Raw guest consoles | `results/current-driver/guarded.log`, `unguarded.log`; older runs in `results/*.log` | The driver's own lines: `hidden turn count: present 2120, extended 6216 (diff 4096)` then `turn count cleared` (#5324), refusals `EPERM GOAL_TORQUE_OFF` (#3585) and `EAGAIN JOINT_STALLED` (#5372). |
 
 `summary.txt` contains one `False` on the "malformed client messages" line. Its header explains it: the check
@@ -29,11 +29,11 @@ itself expected the wrong errno (ENOSYS; QNX `devctl()` reports ENOTTY). The che
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9+; a stock macOS python3 works
-make test                                    # C unit tests + pytest (71 tests), under a few minutes
+make test                                    # C unit tests + pytest (73 tests), under a few minutes
 .venv/bin/python demo/harness.py --trials 1  # the same scenarios through the driver core, on the host
 ```
 
-Expected end of `make test`: `codec`, `privdrop`, `bus` and `devctl` print `all passed`, then pytest prints `71 passed`.
+Expected end of `make test`: `codec`, `privdrop`, `bus` and `devctl` print `all passed`, then pytest prints `73 passed`.
 
 Expected `demo/harness.py` output (the `host` rows are the driver core; `unguarded` is a client on the raw bus):
 

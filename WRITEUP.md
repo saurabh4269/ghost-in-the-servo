@@ -61,7 +61,8 @@ controller.
   (`tests/test_driver_edges.py`): heartbeat loss and fd close apply HOLD, torque-off is re-sent after a goal,
   torque switched on behind the host's back is switched off, an unplugged servo is flagged without blinding the
   others, and the stall guard keeps working with a servo missing. `tests/c/test_bus.c` covers bad checksums,
-  silent servos, wrong ids, line noise and adapter echo. Last run: `tests/last-run.txt`.
+  silent servos, wrong ids, line noise and adapter echo. Last run from a fresh clone: `codec`, `privdrop`, `bus` and
+  `devctl` all passed, then `73 passed` (`results/tests-last-run.txt`).
 - **Fuzzed input paths.** `tests/c/fuzz_arm.c` (ASan + UBSan) throws random, oversized and truncated text lines
   and arbitrary devctl structs at the driver core and checks the safety invariants after every call. It found three
   parser bugs, now fixed: an unchecked cast let `goal 2=4294969396` through as 2100, `goaldeg 1=1e9` was undefined

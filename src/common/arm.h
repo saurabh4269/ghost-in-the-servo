@@ -41,6 +41,7 @@ struct arm {
 	int32_t goal[STS_NJOINTS];
 	long long stall_since[STS_NJOINTS];
 	int stall_backoffs[STS_NJOINTS];
+	int self_cut[STS_NJOINTS]; /* the servo dropped torque by itself; cleared by the host's next torque command */
 	int32_t phase[STS_NJOINTS];
 	int ready;
 	/* controller */
@@ -89,6 +90,8 @@ int arm_format_diag(struct arm *a, char *buf, int cap);
  * reply can carry (msg_max_size minus the header). Returns 0, EINVAL (payload or reply buffer too small) or ENOSYS
  * (unknown command; QNX's devctl() reports it to the caller as ENOTTY). */
 int arm_devctl_size_check(unsigned dcmd, size_t nbytes, size_t in_avail, size_t reply_cap);
+int arm_claim_devctl(struct arm *a, uint32_t *gen, int pid, const struct sts_claim *c, long long now,
+                     struct sts_refusal *r); /* STS_DCMD_CLAIM: heartbeat always on */
 int arm_text_command(struct arm *a, uint32_t *gen, int pid, const char *line, long long now, struct sts_refusal *r);
 
 const char *arm_reason_name(uint32_t reason);

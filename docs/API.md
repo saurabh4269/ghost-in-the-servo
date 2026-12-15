@@ -6,10 +6,10 @@ Canonical header: `projects/sts3215/include/sts3215.h` (copy it, or add `-I../st
 
 ## Model
 
-- `sts3215` (the resource manager) is the **only** process that opens the servo serial port (`/dev/serusb1` on the Pi 5 via devc-serusb, `/dev/ser2` in QEMU). Other processes cannot open it (QEMU today: device mode 0600 and clients run as uid 100, verified; secpol policy planned for the final image), so no client can skip the checks.
+- `sts3215` (the resource manager) is the **only** process that opens the servo serial port (`/dev/serusb1` on the Pi 5 via devc-serusb, `/dev/ser2` in QEMU). Other processes cannot open it (device mode 0600, the driver drops to uid 99 after opening it, clients run as other uids; verified in QEMU). secpol is not enabled, so a root client could still reach the bus.
 - It registers two paths:
   - `/dev/sts3215/arm`: commands (devctl for C, line-based text for shell/Python) and status.
-  - `/dev/sts3215/diag`: read-only text dump of every joint's registers, counters and recent refusals.
+  - `/dev/sts3215/diag`: read-only text dump of every joint's registers, counters and recent refusals. Opening it for writing fails with `EACCES`, and so does any devctl on it other than `STS_DCMD_STATE`.
 - **One controller at a time.** A client becomes the controller with `CLAIM`; anyone can read state. A second `CLAIM` gets `EBUSY` while the first holds it.
 - **Controller loss is handled by the driver, not the client.** If the controller closes its fd, is killed (kernel closes its fds), or misses its heartbeat (e.g. SIGSTOP, hung policy), the driver applies `on_loss` (default HOLD: goal := present on every joint, torque stays on so the arm does not fall). Later commands from that fd get `ETIMEDOUT` until it `CLAIM`s again.
 - **The stall guard runs inside the driver** on every poll, controller or not: if a joint's |Present_Load| stays above its stall threshold for its stall time, the driver backs that joint off by `backoff` ticks (default 23 ticks ≈ 2°) away from the push, holds it there, and flags it STALLED. Goals for that joint are refused (`EAGAIN`) until `CLEAR_FAULT`. (Credit: bluvtx09's `so101_follower_guarded` does this in the policy process; ours survives the client dying.)
@@ -27,7 +27,7 @@ Canonical header: `projects/sts3215/include/sts3215.h` (copy it, or add `-I../st
 
 Torque-on also re-reads each servo's Min/Max_Position_Limit. With `strict_limits=1` in the driver config, a mismatch with the calibration refuses torque-on (`ENXIO NOT_CALIBRATED`); otherwise the new limits are adopted and logged.
 
-Other refusals: `EBUSY NOT_CONTROLLER`, `ERANGE GOAL_STEP` (|goal−present| > per-joint max_step, default 400 ticks ≈ 35°; set in the driver config), `ETIMEDOUT HEARTBEAT_LOST`, `EIO BUS_ERROR` (servo did not answer; also returned for a goal to a joint whose last poll failed, until it answers again), `ENXIO NOT_CALIBRATED`, `EINVAL BAD_ARG`, `EAGAIN NOT_READY`, `EIO OVERLOAD` (servo cut its own torque).
+Other refusals: `EBUSY NOT_CONTROLLER`, `ERANGE GOAL_STEP` (|goal−present| > per-joint max_step, default 400 ticks ≈ 35°; set in the driver config), `ETIMEDOUT HEARTBEAT_LOST`, `EIO BUS_ERROR` (servo did not answer; also returned for a goal to a joint whose last poll failed, until it answers again), `ENXIO NOT_CALIBRATED`, `EINVAL BAD_ARG`, `EAGAIN NOT_READY`, `EIO OVERLOAD` (the servo dropped torque by itself, from overload or overheat protection or a power loss, while the host wanted it on: goals for that joint are refused and never sent, because a goal write would switch torque back on in firmware, until the host's next torque command on it; `torque on` retries). `EACCES FORBIDDEN` is reserved: v1 has no raw register access, so nothing returns it.
 
 A refused `GOALS` call is all-or-nothing: if any joint in the mask is refused, no goal is written.
 
@@ -53,9 +53,9 @@ sts_release(fd); sts_close(fd);
 |---|---|---|---|
 | `STS_DCMD_STATE` | out `struct sts_state` | anyone | snapshot from the driver's last poll |
 | `STS_DCMD_CLAIM` | in `struct sts_claim {heartbeat_ms, on_loss}` | anyone | becomes controller or `EBUSY` |
-| `STS_DCMD_RELEASE` | none | controller | applies `on_loss` |
+| `STS_DCMD_RELEASE` | none | controller | applies `on_loss`; from a client that isn't the controller it does nothing |
 | `STS_DCMD_HEARTBEAT` | none | controller | |
-| `STS_DCMD_TORQUE` | in `struct sts_torque {mask, on}` | controller | no safety rule refuses torque-off (only NOT_CONTROLLER / NOT_READY); torque-off also clears STALLED on those joints |
+| `STS_DCMD_TORQUE` | in `struct sts_torque {mask, on}` | controller | no safety rule refuses torque-off (only the ownership checks and an empty mask); torque-off clears STALLED and OVERLOAD on those joints |
 | `STS_DCMD_GOALS` | in `struct sts_goals {mask, goal[6]}` | controller | sync-write to the bus |
 | `STS_DCMD_LAST_REFUSAL` | out `struct sts_refusal {err, reason, joint, count, text[160]}` | anyone | per fd |
 | `STS_DCMD_CLEAR_FAULT` | in `struct sts_mask {mask}` | controller | clears STALLED (the joint keeps holding where the guard left it) |

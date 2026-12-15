@@ -385,6 +385,7 @@ static void write_torque(struct arm *a, uint32_t mask, int on)
 		ids[n] = a->cfg.j[j].id;
 		data[n] = on ? 1 : 0;
 		a->host_torque[j] = on;
+		a->self_cut[j] = 0;
 		n++;
 	}
 	if (!n)
@@ -471,6 +472,7 @@ void arm_poll(struct arm *a, long long now)
 			/* Servo dropped torque by itself: overload / overheat protection. */
 			s->flags |= STS_JF_TORQUE_MISMATCH;
 			a->host_torque[j] = 0;
+			a->self_cut[j] = 1;
 			a->overload_trips++;
 			s->servo_error = R8(REG_STATUS);
 			logf_(a, "joint %d %s: servo cut its own torque (status 0x%02x)", j + 1, jc->name, R8(REG_STATUS));
@@ -552,6 +554,17 @@ int arm_claim(struct arm *a, uint32_t *gen, int pid, const struct sts_claim *c, 
 	logf_(a, "controller pid %d claimed (heartbeat %d ms, on_loss %s)", pid, hb,
 	      a->on_loss == STS_LOSS_TORQUE_OFF ? "TORQUE_OFF" : "HOLD");
 	return 0;
+}
+
+/* STS_DCMD_CLAIM: a devctl client always runs a heartbeat. UINT32_MAX is the text API's internal "no heartbeat"
+ * marker for shell one-shots; from a devctl it means the default, like 0. */
+int arm_claim_devctl(struct arm *a, uint32_t *gen, int pid, const struct sts_claim *c, long long now,
+                     struct sts_refusal *r)
+{
+	struct sts_claim cc = *c;
+	if (cc.heartbeat_ms == UINT32_MAX)
+		cc.heartbeat_ms = 0;
+	return arm_claim(a, gen, pid, &cc, now, r);
 }
 
 int arm_release(struct arm *a, uint32_t gen)
@@ -669,6 +682,10 @@ int arm_goals(struct arm *a, uint32_t gen, const struct sts_goals *g, long long 
 			continue;
 		struct sts_joint_state *s = &a->st.j[j];
 		int32_t v = g->goal[j];
+		if (!a->host_torque[j] && a->self_cut[j]) /* the host never asked for torque off: say what happened */
+			return refuse(a, r, STS_R_OVERLOAD, j,
+			              "servo cut its own torque (status 0x%02x: overload, overheat or power loss); torque on "
+			              "again to retry; goal %d not sent", s->servo_error, v);
 		if (!a->host_torque[j])
 			return refuse(a, r, STS_R_GOAL_TORQUE_OFF, j,
 			              "torque is off by host intent; goal %d would re-enable it in firmware", v);

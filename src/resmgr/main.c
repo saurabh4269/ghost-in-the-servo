@@ -205,9 +205,7 @@ static int io_devctl(resmgr_context_t *ctp, io_devctl_t *msg, struct sts_ocb *o)
 	case STS_DCMD_CLAIM: {
 		struct sts_claim c;
 		memcpy(&c, data, sizeof c);
-		if (c.heartbeat_ms == UINT32_MAX)
-			c.heartbeat_ms = 0; /* devctl clients always run a heartbeat */
-		e = arm_claim(&g_arm, &o->gen, ctp->info.pid, &c, now, &r);
+		e = arm_claim_devctl(&g_arm, &o->gen, ctp->info.pid, &c, now, &r); /* heartbeat always on */
 		break;
 	}
 	case STS_DCMD_RELEASE:

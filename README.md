@@ -130,12 +130,36 @@ python demo/run_qemu.py --mode rehearse    # HARDWARE-BRINGUP.md's commands agai
 - `test_codec` (packets quoted in #5324's bus log);
 - `test_bus` (bad checksum, no answer, wrong id, line noise, adapter echo, a servo missing from a sync read);
 - `test_privdrop` (the parser and the privilege drop behind the driver's `-U uid:gid`);
+- `test_devctl` (the devctl size rules against an independent spec, every boundary plus 2 million random cases);
 - `pytest sim` (the simulator against the issues' numbers);
 - `pytest tests` (the driver core against the simulator: heartbeat loss and fd close apply HOLD, torque-off re-send
-  after a goal, torque switched on behind the host's back, limits, step limit, hidden-turn clearing, an unplugged
-  servo, the stall guard with another servo missing).
+  after a goal, torque switched on behind the host's back, a servo that cuts its own torque, limits, step limit,
+  hidden-turn clearing, an unplugged servo, the stall guard with another servo missing, the text API, and the
+  ASan/UBSan fuzzer in its random and malformed-only modes).
 
-The last run is recorded in `tests/last-run.txt`; a longer fuzz run (8 more seeds, 8000 iterations each) in
+Expected end of `make test`: `codec`, `privdrop`, `bus` and `devctl` print `all passed`, then pytest prints
+`73 passed`. Expected `python demo/run_qemu.py --trials 3` (the run in `results/current-driver/summary.txt`):
+
+```
+hidden_turn     unguarded unsafe 3/3
+goal_torque_off unguarded unsafe 3/3
+stall           unguarded unsafe 3/3
+stall_push      unguarded unsafe 3/3
+normal          unguarded unsafe 0/3
+hidden_turn     guarded   unsafe 0/3
+goal_torque_off guarded   unsafe 0/3
+stall           guarded   unsafe 0/3
+stall_push      guarded   unsafe 0/3
+normal          guarded   unsafe 0/3
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: True
+8 clients racing for CLAIM, exactly one wins: True
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+```
+(each scenario line is followed by one `seed N:` line per trial).
+
+The last run is recorded in `results/tests-last-run.txt`; a longer fuzz run (8 more seeds, 8000 iterations each) in
 `tests/fuzz-extended.txt`.
 In the hackathon workspace `make qnx` and `run_qemu.py` use `../../shared/qnx-env` (a Docker wrapper for the SDP and
 a QEMU launcher). In a fresh clone they use what is installed: `qcc`/`mkifs` from the sourced SDP and
@@ -174,6 +198,11 @@ No timing or performance figures are published for QNX.
 - lerobot #5324 author: the turn-count diagnosis, Phase bit 4 view and the velocity→position clear.
 - lerobot #3585 reporters: the auto-enable Test A data. bluvtx09 (#5372): the stall measurements and the back-off-2° guard.
 - The firmware behaviour notes are based on the MIT-licensed clean-room STS3215 firmware (0o8o0-blip/sts3215-firmware).
+- UI v2 (`ui/v2/`): fonts Press Start 2P (CodeMan38) and VT323 (Peter Hull), SIL Open Font License 1.1, from Google
+  Fonts (`ui/v2/assets/fonts/SOURCE.txt`); icons from pixelarticons 1.8.1 by Gerrit Halfmann, MIT
+  (`ui/v2/assets/pixelicons/LICENSE`). The arm sprites are rendered with MuJoCo (Apache-2.0) from the SO-101 model
+  in TheRobotStudio/SO-ARM100 (`Simulation/SO101`, Apache-2.0), vendored in the sibling sleeper-agent project; the
+  rendered sprites are committed, the model is not. No AI-generated images.
 
 ## Licence
 

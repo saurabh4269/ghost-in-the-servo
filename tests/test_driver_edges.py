@@ -145,6 +145,18 @@ def test_heartbeat_missed_applies_hold(rig):
     assert drv.cmd("c2 claimdev 200") == "OK"
 
 
+def test_devctl_claim_cannot_turn_the_heartbeat_off(rig):
+    """UINT32_MAX is the text API's internal "no heartbeat" marker for shell one-shots. Sent in a devctl CLAIM it
+    must mean the default heartbeat (500 ms), so a silent devctl client still loses control and the arm holds."""
+    drv, world = rig
+    assert drv.cmd("c1 claimdev 4294967295") == "OK"
+    assert any("claimed (heartbeat 500 ms" in m for m in drv.log), drv.log
+    assert drv.cmd("c1 torque on all") == "OK"
+    drv.settle(0.8)  # silent
+    assert any("heartbeat missed" in m and "HOLD" in m for m in drv.log), drv.log
+    assert drv.block("status")[0].split()[3] == "holding=1"
+
+
 def test_heartbeat_kept_keeps_control(rig):
     drv, world = rig
     assert drv.cmd("c1 claimdev 200") == "OK"
@@ -267,7 +279,7 @@ def test_servo_lost_mid_goal(rig):
     assert "BUS_ERROR" not in j2["flags"] and j2["torque"] == 0
     assert any("joint 2" in m and "cut its own torque" in m for m in drv.log), drv.log
     r = drv.cmd(f"c1 goal 2={j2['present'] + 20}")
-    assert r.startswith("ERR EPERM GOAL_TORQUE_OFF"), r  # no firmware re-enable behind the client's back
+    assert r.startswith("ERR EIO OVERLOAD joint 2"), r  # not sent: no firmware re-enable behind the client's back
     still = truth(world, 2)["phys"]
     assert drv.cmd("c1 torque on 2") == "OK"
     _hb_for(drv, 0.5)
@@ -330,6 +342,37 @@ def test_torque_switched_on_behind_the_hosts_back_is_switched_off(rig):
     assert truth(world, 4)["torque"] == 0
     assert any("joint 4" in m and "without host intent" in m for m in drv.log), drv.log
     assert drv.diag()["torque_mismatch_fixes"] >= 1
+
+
+def test_servo_cuts_its_own_torque(rig):
+    """A servo that drops torque by itself (overload or overheat protection) while the host wants it on. Goals for
+    that joint are refused EIO OVERLOAD and never sent (a goal write would switch torque back on in firmware, #3585);
+    the other joints carry on. The host's next torque command on that joint ends the state: torque on retries,
+    torque off makes it an ordinary torque-off joint (EPERM GOAL_TORQUE_OFF)."""
+    drv, world = rig
+    assert drv.cmd("c1 claim 500") == "OK"
+    assert drv.cmd("c1 torque on all") == "OK"
+    _hb_for(drv, 0.2)  # let the torque-on's own goal write land first (a pending goal write re-enables torque)
+    assert world(cmd="set", id=4, regs={"40": 0})["ok"]  # the servo's protection switched torque off
+    _hb_for(drv, 0.3)
+    assert any("joint 4" in m and "cut its own torque" in m for m in drv.log), drv.log
+    j = drv.joints()
+    target = truth(world, 4)["target"]
+    r = drv.cmd(f"c1 goal 4={j[4]['present'] + 30}")
+    assert r.startswith("ERR EIO OVERLOAD joint 4"), r
+    r = drv.cmd(f"c1 goal 3={j[3]['present'] + 30} 4={j[4]['present'] + 30}")  # all-or-nothing
+    assert r.startswith("ERR EIO OVERLOAD joint 4"), r
+    _hb_for(drv, 0.2)
+    assert truth(world, 4)["torque"] == 0 and truth(world, 4)["target"] == target
+    assert drv.cmd(f"c1 goal 3={j[3]['present'] + 30}") == "OK"
+    assert drv.cmd("c1 torque on 4") == "OK"  # retry
+    assert drv.cmd(f"c1 goal 4={j[4]['present'] + 30}") == "OK"
+    _hb_for(drv, 0.2)
+    assert world(cmd="set", id=4, regs={"40": 0})["ok"]  # trips again
+    _hb_for(drv, 0.3)
+    assert drv.cmd("c1 torque off 4") == "OK"  # the host now wants it off
+    r = drv.cmd(f"c1 goal 4={j[4]['present']}")
+    assert r.startswith("ERR EPERM GOAL_TORQUE_OFF joint 4"), r
 
 
 def test_goal_outside_limits_refused_and_never_sent(rig):
