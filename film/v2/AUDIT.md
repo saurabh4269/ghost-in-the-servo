@@ -169,4 +169,4 @@ cd projects/sts3215/film/v2 && ./master.sh render/ghost-raw.mp4 ghost-in-the-ser
   - the 1.12× cold-open tempo.
 - 24.2–38.6 s holds Level 1's verdict for 14 s. The drift, three log strips and the rainbow "referee" card carry
   it, but it is the film's slowest stretch.
-- `SUBMISSION-FORM.md` says the video is 1:52; it is 1:48.
+- `SUBMISSION-FORM.md` said the video is 1:52; fixed to 1:48 (commit 12608af).

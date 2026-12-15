@@ -1,0 +1,4 @@
+# Only film v2 is tracked. The earlier cut (Cut B) and its build files stay local.
+/*
+!/v2/
+!/.gitignore

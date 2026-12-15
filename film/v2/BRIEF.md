@@ -6,7 +6,7 @@ LeRobot owners reported on real arms (#5324 hidden turn count, #3585 goal write 
 joint), and it does so for every client, including one that freezes, hangs or dies. Tested in QNX 8.0 on QEMU
 against a bus simulator; not yet on hardware.
 
-Earlier cut (`film/sts3215-cutb.mp4`, `film/CUTB-SCRIPT.md`) is background only. It had the right insight but read
+Earlier cut (Cut B, kept out of the repo) is background only. It had the right insight but read
 like a lab report: first-person owner, flat TTS voice, no music. v2 keeps the insight and the frozen-policy example,
 and moves the whole film into the ui/v2 arcade, called by the cabinet's own announcer.
 

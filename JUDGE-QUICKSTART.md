@@ -6,7 +6,8 @@ It runs on QNX 8.0 x86_64 in QEMU against a simulated STS3215 bus. It has **not*
 
 ## Minute 1: watch or read the claim
 
-- Film: `film/sts3215-cutb.mp4` (1:52). The narration and on-screen text say what is simulated.
+- Film (1:48): the video link in the submission. Every spoken and on-screen claim is mapped to its source file,
+  with what is real, simulated, staged or changed, in `film/v2/AUDIT.md`. Captions: `film/v2/ghost-in-the-servo.srt`.
 - One-page version: the table "The three faults" at the top of `README.md`.
 
 ## Minute 2: read the evidence that already exists (no build needed)

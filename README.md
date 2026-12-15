@@ -123,7 +123,7 @@ make test                                  # host build; codec, bus, -U uid-drop
 python demo/harness.py --trials 3          # host: raw-bus client vs the driver core
 make qnx                                   # qcc -Vgcc_ntox86_64 (QEMU) and -Vgcc_ntoaarch64le (Raspberry Pi 5)
 python demo/run_qemu.py --trials 3         # boots QNX 8.0 x86_64 in QEMU twice: unguarded, then guarded
-python demo/cutb_plot.py --gif             # the video's split-screen arm plot, drawn from that run's traces
+python demo/cutb_plot.py --gif             # split-screen arm plot, drawn from that run's traces
 python demo/run_qemu.py --mode rehearse    # HARDWARE-BRINGUP.md's commands against the simulator, in QNX
 ```
 `make test` builds the host binaries and runs:
@@ -185,7 +185,7 @@ copy of the shared interface spec.
 | `src/tools/` | `ststool` (driver state; raw-bus bring-up commands), `sts_demo` (scenario runner), `sts_world` |
 | `sim/` | STS3215 bus simulator (Python) and issue-replay tests |
 | `tests/c/`, `tests/test_driver_edges.py` | C unit tests (codec, bus, privdrop) and driver-core edge cases against the simulator (`make test`) |
-| `demo/` | host harness, QEMU runner, scoreboard and Cut B plot (both drawn from a real run's simulator traces) |
+| `demo/` | host harness, QEMU runner, scoreboard and split-screen arm plot (both drawn from a real run's simulator traces) |
 | `qemu/` | buildfile template, slm config, secpol draft (not enabled, see `qemu/SECPOL-NOTES.md`) |
 | `config/so101.cfg` | per-joint config (limits, max step, stall thresholds) |
 | `docs/` | codelab / write-up |

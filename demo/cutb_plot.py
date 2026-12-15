@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut B of the demo film: the simulated arm, drawn from the simulator's ground-truth trace of a real run.
+"""Split-screen arm plot: the simulated arm, drawn from the simulator's ground-truth trace of a real run.
 
 Nothing here is typed by hand. Every angle, load and verdict comes from the JSONL traces the simulator writes
 during `demo/run_qemu.py` (build/qemu/trace-{unguarded,guarded}.jsonl; the committed run is

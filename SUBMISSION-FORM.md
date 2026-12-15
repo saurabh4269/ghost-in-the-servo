@@ -117,12 +117,14 @@ outlives its clients" a short, ordinary program instead of a kernel module.
 - **Not LeRobot itself:** the "stock" side replays LeRobot's call sequence (enable torque, sync read, sync write) on
   the raw bus.
 - **Film:**
-  - The drawn arm is computed from the simulator's ground-truth traces.
-  - The console shots replay the committed guest logs.
-  - The #5324 and #3585 clips play at half speed.
-  - The voice is AI text-to-speech, and there is no music.
-  - Every frame says "simulated STS3215 bus · QNX 8.0 in QEMU".
-  - Full list: `film/AUDIT.md`.
+  - All footage is the project's own `ui/v2` arcade page replaying the committed QEMU run, captured headlessly.
+  - The arm sprites are pixelated MuJoCo renders of the SO-101 model, posed from the simulator's ground-truth traces.
+  - Console lines are copied character for character from the committed guest logs; lines are omitted, never edited.
+  - Levels 1–2 play at half speed (the footer says so); Levels 3–4 play in real time. Some frames are held or looped.
+  - "You at the bench" is a dramatisation of the situation in LeRobot #5324.
+  - Voice: AI text-to-speech (ElevenLabs). Music and sound effects: generated with ElevenLabs.
+  - Every frame's footer says "QNX 8.0 · QEMU · SIMULATED SERVO BUS".
+  - Full list, claim by claim with sources: `film/v2/AUDIT.md`.
 
 ## QNX features used
 - Resource manager framework: `resmgr_attach` for `/dev/sts3215/arm` and `/dev/sts3215/diag`, `iofunc_*`

@@ -137,8 +137,8 @@ make qnx                                   # qcc: x86_64 and aarch64le
 python demo/run_qemu.py --trials 3         # QNX 8.0 in QEMU vs the simulator, both ways
 python demo/run_qemu.py --trials 3 --scenario stall_push
 ```
-The demo film (Cut B: QEMU + simulated STS3215 bus) is generated from the committed runs with
-`film/build.sh && python film/make_film.py`. What is real, simulated or changed in it: `film/AUDIT.md`.
+The demo film (1:48) is the `ui/v2` arcade replaying the committed QEMU run, captured headlessly and assembled with
+Remotion (`film/v2/`). What is real, simulated, staged or changed in it, claim by claim: `film/v2/AUDIT.md`.
 
 ## Credits
 - The #5324 author, for the measurements and the turn-count clearing method.
