@@ -1,0 +1,86 @@
+author:	Cheelax
+association:	none
+edited:	false
+status:	none
+--
+Independent occurrence on a different joint and platform, plus one measurement that may help narrow the mechanism. Thank you for the write-up — it is what let us stop a diagnosis that was heading towards an unnecessary RMA.
+
+**Setup:** SO-101 follower, six STS3215 (model 777, firmware 3.10), 1 Mbps, LeRobot 0.7.0, rustypot 1.13.1, macOS 15, Python 3.13. Affected joint: `wrist_flex` (ID 4).
+
+**Symptom matched yours.** At full torque the joint drove away from its goal to the mechanical stop and stayed there with saturated load, ending below its own `Min_Position_Limit`. With `Goal_Position` written equal to `Present_Position` it still pushed at full load — that detail is what convinced us the servo was dead.
+
+**Ruled out**, in case it saves someone the time:
+
+- **Encoder**: healthy. Moved by hand with torque off, 784 consecutive reads, 0 failed, continuous over 211° of travel.
+- **Configuration**: we dumped the raw control table (addresses 0-70) on all six servos and diffed ID 4 against the five others. Identical apart from the per-joint calibration values (limits at 9-12, homing offset at 31-32). Nothing else differs.
+- **`Phase` bit 0** (motor direction): 12 → 13 only flipped which mechanical stop it ran to. It did not stabilise the loop.
+- **Position limits**: opening them to 0..4095 versus the calibrated 731..2865 made no difference as long as the joint was inside its range — 7/8 setpoints reached in both conditions, run as A/B/A. (Out of range is a different matter, and #3585 covers it.)
+- **Torque level**: identical behaviour at 15%, 40%, 70% and 100%.
+
+**The measurement that may be useful.** In *velocity* mode the same servo regulates correctly: commanded 400 and 1500, it moved and held a stable measured speed (~350 and ~380 respectively). Velocity regulation requires the encoder, so motor, driver and sensor are all sound. A constant offset in the position reference also disappears under differentiation, which is what one would expect if the position controller works from a turn count 4096 ticks off while the velocity loop does not. That seems consistent with your hypothesis, and it cleanly separates this failure from a dead servo — which may be worth having as a quick field test.
+
+**Caveat, stated plainly.** We did not read the extended position with `Phase` bit 4 set while the joint was misbehaving; we found your issue afterwards. All six servos read clean now (normal == extended on every one) and the joint tracks ±60° with 0.1-0.7° of error at full torque. So we cannot confirm the 4096-tick offset retrospectively on this arm.
+
+**One lead, since we never power-cycled.** The fault cleared during the diagnostic session. The two candidate actions are (a) writing `Homing_Offset` to 0 and restoring it, and (b) switching `Operating_Mode` to velocity and back to position. You report that rewriting the homing offset did not clear the count, which leaves the mode round-trip as the more interesting candidate. If a mode switch does clear the turn count, it would be a workaround reachable through today's rustypot and `SerialMotorsBus.set_operating_mode()`, without the new RESET instruction. We did not test this deliberately — offering it only as something cheap to check.
+
+Worth noting on the precondition: this joint's calibrated travel straddles the encoder wrap (raw 3345 → 4095 → 0 → 1383), so crossing the boundary while positioning the arm before homing is not accidental here, it is structural for the joint.
+
+Happy to run your reproduction steps on this arm (macOS, ID 4) if a second platform and a second joint would be useful.
+
+--
+author:	Sjeongheon
+association:	none
+edited:	true
+status:	none
+--
+> Independent occurrence on a different joint and platform, plus one measurement that may help narrow the mechanism. Thank you for the write-up — it is what let us stop a diagnosis that was heading towards an unnecessary RMA.
+> 
+> **Setup:** SO-101 follower, six STS3215 (model 777, firmware 3.10), 1 Mbps, LeRobot 0.7.0, rustypot 1.13.1, macOS 15, Python 3.13. Affected joint: `wrist_flex` (ID 4).
+> 
+> **Symptom matched yours.** At full torque the joint drove away from its goal to the mechanical stop and stayed there with saturated load, ending below its own `Min_Position_Limit`. With `Goal_Position` written equal to `Present_Position` it still pushed at full load — that detail is what convinced us the servo was dead.
+> 
+> **Ruled out**, in case it saves someone the time:
+> 
+> * **Encoder**: healthy. Moved by hand with torque off, 784 consecutive reads, 0 failed, continuous over 211° of travel.
+> * **Configuration**: we dumped the raw control table (addresses 0-70) on all six servos and diffed ID 4 against the five others. Identical apart from the per-joint calibration values (limits at 9-12, homing offset at 31-32). Nothing else differs.
+> * **`Phase` bit 0** (motor direction): 12 → 13 only flipped which mechanical stop it ran to. It did not stabilise the loop.
+> * **Position limits**: opening them to 0..4095 versus the calibrated 731..2865 made no difference as long as the joint was inside its range — 7/8 setpoints reached in both conditions, run as A/B/A. (Out of range is a different matter, and [Lerobot allows writing goal positions outside of min / max #3585](https://github.com/huggingface/lerobot/issues/3585) covers it.)
+> * **Torque level**: identical behaviour at 15%, 40%, 70% and 100%.
+> 
+> **The measurement that may be useful.** In _velocity_ mode the same servo regulates correctly: commanded 400 and 1500, it moved and held a stable measured speed (~350 and ~380 respectively). Velocity regulation requires the encoder, so motor, driver and sensor are all sound. A constant offset in the position reference also disappears under differentiation, which is what one would expect if the position controller works from a turn count 4096 ticks off while the velocity loop does not. That seems consistent with your hypothesis, and it cleanly separates this failure from a dead servo — which may be worth having as a quick field test.
+> 
+> **Caveat, stated plainly.** We did not read the extended position with `Phase` bit 4 set while the joint was misbehaving; we found your issue afterwards. All six servos read clean now (normal == extended on every one) and the joint tracks ±60° with 0.1-0.7° of error at full torque. So we cannot confirm the 4096-tick offset retrospectively on this arm.
+> 
+> **One lead, since we never power-cycled.** The fault cleared during the diagnostic session. The two candidate actions are (a) writing `Homing_Offset` to 0 and restoring it, and (b) switching `Operating_Mode` to velocity and back to position. You report that rewriting the homing offset did not clear the count, which leaves the mode round-trip as the more interesting candidate. If a mode switch does clear the turn count, it would be a workaround reachable through today's rustypot and `SerialMotorsBus.set_operating_mode()`, without the new RESET instruction. We did not test this deliberately — offering it only as something cheap to check.
+> 
+> Worth noting on the precondition: this joint's calibrated travel straddles the encoder wrap (raw 3345 → 4095 → 0 → 1383), so crossing the boundary while positioning the arm before homing is not accidental here, it is structural for the joint.
+> 
+> Happy to run your reproduction steps on this arm (macOS, ID 4) if a second platform and a second joint would be useful.
+
+Thanks @Cheelax, this is exactly the kind of report I was hoping for: a second joint, a second platform, and a measurement I didn't have.
+
+The velocity-mode observation fits. In the reimplementation I referenced ([0o8o0-blip/sts3215-firmware](https://github.com/0o8o0-blip/sts3215-firmware)) the turn count only lives in the position path: `encoder_read()` runs the multi-turn tracker in modes 0 and 3 and just returns the last value in modes 1, 2 and 4. A servo that holds a stable speed under a velocity goal but runs away from a position goal equal to its own reading is what a retained count looks like from outside. I agree it's a good way to tell this apart from a dead servo.
+
+Your lead was the interesting part, so I went and tested it today. First the reimplementation: `Homing_Offset` writes don't touch the count (and on my arm, writing the original offset back after the crossing left the reading at 6165, so that matches). The mode switch is different. `encoder_read()` in a non-position mode clears the tracker's init flag, and the next read back in position mode takes the first-read path, which calls `encoder_set_initial(…, 0)`: count zero, position equal to the raw angle. That is the same function the RESET (0x0A) handler ends up in. So position → velocity → position, with at least one control tick in velocity mode in between, should do what RESET does.
+
+Then the real motor (shoulder_lift, ID 2, firmware 3.10, torque off the whole time, `Phase` 28 for the extended readings). I did it twice, crossing the wrap in opposite directions. In the first run `Lock` stayed at 0 throughout, which is how LeRobot leaves the motor with the torque off. In the second I wrote `Lock` 1 before the two `Operating_Mode` writes and `Lock` 0 after, to see whether it works without anything being saved to EEPROM.
+
+| Run | Step | Normal | Extended | Difference |
+|---|---|---:|---:|---:|
+| 1 | Original `Homing_Offset` (-1772), before the move | 868 | 868 | 0 |
+| 1 | `Homing_Offset` 0, joint moved by hand up through the wrap | | 4871 | |
+| 1 | Original `Homing_Offset` written back | 2548 | 6644 | +4096 |
+| 1 | `Operating_Mode` 1, ~0.5 s, `Operating_Mode` 0 (`Lock` 0) | 2548 | 2548 | 0 |
+| 2 | Original `Homing_Offset`, before the move | 2548 | 2548 | 0 |
+| 2 | `Homing_Offset` 0, joint moved by hand down through the wrap | | -902 | |
+| 2 | Original `Homing_Offset` written back | 870 | -3226 | -4096 |
+| 2 | `Lock` 1, `Operating_Mode` 1, ~0.4 s, `Operating_Mode` 0, `Lock` 0 | 870 | 870 | 0 |
+
+Both times the count was gone afterwards and `Homing_Offset`, the limits, `Phase`, `Lock` and `Torque_Enable` were as before. A small thing that also matches the reimplementation: while the servo sat in velocity mode, `Present_Position` read the raw angle (776 in run 1, which is 2548 - 1772; 3194 in run 2), with neither the offset nor the turn applied. The position arithmetic isn't just ignored in that mode, it's bypassed. I'll add the scripts and raw packets of both runs to the records branch linked above.
+
+**So you were right, and it's the practical answer for today**: `SerialMotorsBus.set_operating_mode("velocity")` then `set_operating_mode("position")`, torque off, on the rustypot that is already released, and with `Lock` closed around the switch it doesn't even cost an EEPROM write. What it still rests on is a side effect of the mode switch rather than the instruction Feetech has for this purpose, so I'd keep RESET as the longer-term form once rustypot carries it (pollen-robotics/rustypot#160). Given these numbers, though, the round-trip seems like the right thing to put into `write_calibration()` for now, since it needs nothing that isn't released, with RESET taking its place when rustypot has it. Thank you for pointing at it.
+
+On the precondition, point taken: for a joint whose calibrated travel straddles the raw wrap (3345 → 4095 → 0 → 1383) the crossing before homing is structural, not a matter of where the arm was parked. On my arm the shoulder crossed because `reset_calibration()` writes `Homing_Offset` 0 first, which moved the wrap into the joint's travel. Either way the count forms before `set_half_turn_homings()` runs, which is why a guard on the recorded range can't see it. It being a different joint on your arm also fits what I had seen before this: on the other arms I mentioned in the issue, it showed up right after assembly and the first calibration, typically on one joint per arm and not the same joint each time. That is what made me start digging into what the motor keeps. I'll add your case to the issue.
+
+And yes please, the ID 4 run would be welcome. The two readings that matter are the ones in the table: extended against normal with the count present, and the same pair after the round-trip. A second joint on a second platform agreeing with this would settle it.
+--

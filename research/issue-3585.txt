@@ -1,0 +1,65 @@
+author:	hkder
+association:	none
+edited:	true
+status:	none
+--
+I think I ran into this on a new SO-101 follower, but in my case it happened even when the motor was in the middle of its range, not only outside it.
+
+Two of my six STS3215 motors (shoulder_lift and wrist_flex) moved the wrong way on every position command and pushed into the hard stop until they overloaded. The other four worked fine.
+
+The motors themselves seem fine. They move correctly in velocity mode, and their settings are the same as the four working ones.
+
+What fixed it: I set Min_Position_Limit to 0 and Max_Position_Limit to 4095 on those two motors and kept the homing offset from calibration. After that they moved correctly. Putting the calibrated limits back brought the problem back. So for me the limits written during calibration are the cause.
+
+My calibration values, in case they help:
+- shoulder_lift (broken): homing -1734, range 856 to 3303
+- wrist_flex (broken): homing -1711, range 836 to 3221
+- shoulder_pan (fine): homing -1822, range 842 to 3459
+
+I don't know why only these two are affected, since shoulder_pan has similar values.
+
+For now I patched `write_calibration` locally to always write 0 and 4095 as the limits. To keep the joints in range, I also added a clamp to the DEGREES branch of `_unnormalize` in `motors_bus.py`. SO-101 uses `use_degrees=True` by default, and that branch didn't clamp to the calibrated range, so without it opening the servo limits would remove all range protection. Would you be open to a PR for this, maybe as an option? Happy to test anything on these motors.
+
+Setup: STS3215 C018 12V, firmware 3.10, lerobot main @ 73ab8903.
+
+--
+author:	satokazu1957
+association:	none
+edited:	false
+status:	none
+--
+Hi, I'm testing an SO-101 Follower with LeRobot 0.6.0 on macOS (Apple M3), and I've observed a similar issue.
+
+**Hardware**
+- Servo: Feetech STS3215-C001
+- Joint: wrist_roll (ID 5)
+- Power supply: 5V / 4A
+- Operating Mode: 0
+- Min/Max Position Limit: 0 / 4095
+- Homing Offset: -1957
+
+**Observed behavior**
+
+1. All six motors initially reported `Torque_Enable = 0`.
+2. Wrist roll `Present_Position = 1167`.
+3. Wrist roll `Goal_Position = 0`.
+4. I wrote `Goal_Position = 1167`, matching the current position, using `bus.write("Goal_Position", "wrist_roll", 1167, normalize=False)`.
+5. Reading back the registers showed:
+   - `Goal_Position = 1167`
+   - `Torque_Enable = 1`
+   - `Present_Position = 1167` (no movement observed)
+
+The application did not explicitly enable torque.
+
+After disconnecting power and reconnecting it, `Torque_Enable` returned to 0 and `Goal_Position` returned to 0.
+
+Unlike the original report, the target position was within the configured limits, and I did not observe any movement.
+
+**My questions**
+
+1. Is it expected for the STS3215-C001 to automatically enable torque when `Goal_Position` is written, even within the valid position limits?
+2. What is the recommended safe startup sequence when `Goal_Position` is initially 0 but the current position is different?
+3. Is there a recommended way to prevent unexpected movement when starting ACT policy inference on the SO-101 Follower?
+
+I'd appreciate any guidance. Thank you!
+--

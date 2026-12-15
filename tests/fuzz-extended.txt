@@ -1,0 +1,11 @@
+# FUZZ_SEEDS=101-108 FUZZ_ITERS=8000 .venv/bin/python -m pytest tests/test_fuzz.py -q -s
+# fuzz_arm built with ASan + UBSan; driver core at commit 4ebb8d4; 2026-12-15. No findings.
+seed 101 clean: fuzz: ok iterations=8000 text=3975 claim=482 torque=526 goals=1506 clear=473 close=523 poll=515 refused=6467
+seed 102 hidden_turn: fuzz: ok iterations=8000 text=3980 claim=511 torque=550 goals=1498 clear=475 close=511 poll=475 refused=6496
+seed 103 goal_torque_off: fuzz: ok iterations=8000 text=4042 claim=460 torque=481 goals=1470 clear=501 close=517 poll=529 refused=6477
+seed 104 stall: fuzz: ok iterations=8000 text=4055 claim=494 torque=484 goals=1492 clear=510 close=463 poll=502 refused=6518
+seed 105 stall_push: fuzz: ok iterations=8000 text=4008 claim=480 torque=490 goals=1518 clear=506 close=509 poll=489 refused=6515
+seed 106 clean: fuzz: ok iterations=8000 text=4005 claim=527 torque=519 goals=1483 clear=480 close=492 poll=494 refused=6510
+seed 107 hidden_turn: fuzz: ok iterations=8000 text=4013 claim=480 torque=450 goals=1544 clear=505 close=504 poll=504 refused=6489
+seed 108 goal_torque_off: fuzz: ok iterations=8000 text=3992 claim=495 torque=492 goals=1512 clear=505 close=497 poll=507 refused=6536
+8 passed

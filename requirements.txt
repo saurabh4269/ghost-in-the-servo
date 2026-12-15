@@ -1,0 +1,3 @@
+# host-side Python: simulator tests need pytest; demo/film plots need matplotlib
+pytest>=8
+matplotlib>=3.8

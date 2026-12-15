@@ -1,0 +1,52 @@
+# QNX 8.0 x86_64 QEMU image for /dev/sts3215. Generated per run by demo/run_qemu.py from qemu/image.build.in.
+# ser1 0x3f8 irq4 = console (stdio) | ser2 0x2f8 irq3 = servo bus -> simulator TCP 5550
+# ser3 0x3e8 irq5 = simulator "world" link (hand moves, jams, ground truth) -> TCP 5551
+[virtual=x86_64,multiboot] .bootstrap = {
+ startup-x86 -D 8250.3f8.115200
+ PATH=/proc/boot LD_LIBRARY_PATH=/proc/boot procnto-smp-instr -v
+}
+[+script] .script = {
+ display_msg Booted
+ devc-ser8250 -F -b115200 0x3f8,4 &
+ waitfor /dev/ser1
+ reopen /dev/ser1
+ devc-ser8250 -u2 -I8192 -b115200 0x2f8,3 &
+ devc-ser8250 -u3 -I65536 -b115200 0x3e8,5 &
+ waitfor /dev/ser2
+ waitfor /dev/ser3
+ pipe &
+ waitfor /dev/pipe
+ ksh /proc/boot/run.sh
+}
+/usr/lib/ldqnx-64.so.2=ldqnx-64.so.2
+libc.so.6
+libgcc_s.so.1
+libsecpol.so.1
+libfsnotify.so.1
+libm.so.3
+libexpat.so.2
+libqh.so.1
+libslog2.so.1
+libz.so.2
+slm
+[perms=0644] slm-sts3215.xml=/work/qemu/slm-sts3215.xml
+[perms=0644] so101.cfg=/work/config/so101.cfg
+devc-ser8250
+pipe
+ksh
+chmod
+on
+pidin
+slay
+toybox
+[type=link] cat=toybox
+[type=link] sleep=toybox
+[type=link] ls=toybox
+[type=link] id=toybox
+[type=link] grep=toybox
+waitfor
+[perms=0755] sts3215=/work/build/x86_64/sts3215
+[perms=0755] sts_demo=/work/build/x86_64/sts_demo
+[perms=0755] ststool=/work/build/x86_64/ststool
+[perms=0755] sts_world=/work/build/x86_64/sts_world
+[perms=0755] run.sh=/work/build/qemu/run.sh

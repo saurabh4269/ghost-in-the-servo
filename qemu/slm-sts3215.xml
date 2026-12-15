@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- slm supervision of the /dev/sts3215 driver (QEMU image; the Pi 5 version only changes -d). -->
+<SLM:system>
+  <SLM:component name="sts3215">
+    <SLM:command>/proc/boot/sts3215</SLM:command>
+    <SLM:args>-d /dev/ser2 -b 115200 -S -U 99:99</SLM:args>
+    <SLM:waitfor wait="pathname">/dev/sts3215/arm</SLM:waitfor>
+    <SLM:repair>restart</SLM:repair>
+  </SLM:component>
+</SLM:system>

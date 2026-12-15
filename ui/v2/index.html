@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/dev/sts3215 · arcade</title>
+<link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+<div id="stage" class="stage">
+  <div class="crt">
+    <header class="hud">
+      <div class="hud-side">
+        <span class="hud-label">STOCK</span>
+        <span class="lives" id="hud-stock"></span>
+      </div>
+      <div class="hud-mid" id="hud-mid">/DEV/STS3215</div>
+      <div class="hud-side right">
+        <span class="lives" id="hud-driver"></span>
+        <span class="hud-label good">/DEV/STS3215</span>
+      </div>
+    </header>
+
+    <!-- level -->
+    <main class="level" id="level">
+      <section class="title">
+        <div class="lv" id="lv">LEVEL 1</div>
+        <h1 class="lv-name" id="lv-name">HIDDEN TURN</h1>
+        <div class="lv-sub" id="lv-sub"></div>
+      </section>
+
+      <section class="arenas">
+        <article class="arena-wrap" id="a-stock" data-side="stock">
+          <div class="arena">
+            <div class="floor"></div>
+            <img class="ghost" alt="">
+            <img class="sprite" alt="SO-101 arm, pixel render of the simulator trace">
+            <div class="tag">STOCK</div>
+            <div class="counter"><span class="c-num">0</span><span class="c-lab"></span></div>
+            <div class="stamp"><span class="px" data-px="heart"></span><span class="stamp-t">LIFE LOST</span></div>
+            <div class="ready">READY?</div>
+          </div>
+          <div class="verdict"></div>
+        </article>
+
+        <div class="vs">VS</div>
+
+        <article class="arena-wrap" id="a-driver" data-side="driver">
+          <div class="arena">
+            <div class="floor"></div>
+            <img class="ghost" alt="">
+            <img class="sprite" alt="SO-101 arm, pixel render of the simulator trace">
+            <div class="tag good">/DEV/STS3215</div>
+            <div class="counter"><span class="c-num">0</span><span class="c-lab"></span></div>
+            <div class="stamp"><span class="px" data-px="shield"></span><span class="stamp-t">BLOCKED</span></div>
+            <div class="ready">READY?</div>
+          </div>
+          <div class="verdict"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- high scores -->
+    <main class="scores" id="scores">
+      <h1 class="hs-title" id="hs-title">HIGH SCORES</h1>
+      <div class="hs-table" id="hs-table"></div>
+      <div class="hs-grid" id="hs-grid"></div>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-issue"></span>
+      <span>QNX 8.0 · QEMU · SIMULATED SERVO BUS</span>
+      <span id="foot-speed"></span>
+    </footer>
+  </div>
+  <div class="scanlines"></div>
+  <div class="glass"></div>
+</div>
+
+<script src="assets/pixelicons.js"></script>
+<script src="data/feed.js"></script>
+<script src="arcade.js"></script>
+</body>
+</html>

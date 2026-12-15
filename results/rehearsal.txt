@@ -1,0 +1,151 @@
+# HARDWARE-BRINGUP.md rehearsal: demo/run_qemu.py --mode rehearse, QNX 8.0 x86_64 in QEMU vs the STS3215 simulator, 2026-12-15.
+# /dev/ser2 stands in for /dev/serusb1, 115200 for 1 Mbps, sts_world for the hand and the block. Step numbers = the checklist's.
+== STEP 1.4 scan
+id 1 answers
+id 2 answers
+id 3 answers
+id 4 answers
+id 5 answers
+id 6 answers
+== STEP 1.5 dump 1
+Model                      (reg  3) 777
+Min_Position_Limit         (reg  9) 900
+Max_Position_Limit         (reg 11) 3200
+Max_Torque_Limit(EEPROM)   (reg 16) 1000
+Phase                      (reg 18) 12
+Homing_Offset              (reg 31) 0
+Operating_Mode             (reg 33) 0
+Torque_Enable              (reg 40) 0
+Goal_Position              (reg 42) 0
+Torque_Limit(RAM,48)       (reg 48) 1000
+Lock                       (reg 55) 0
+Present_Position           (reg 56) 2050
+Present_Load               (reg 60) 0
+Present_Voltage            (reg 62) 120
+Present_Temperature        (reg 63) 30
+Status                     (reg 65) 0
+== STEP 0.4 lower torque on id 5
+ok
+200
+== STEP 2.1 baseline id 5
+ok, error byte 0x00
+id 5 phase 12 present 2000 extended 2000 -> OK
+== STEP 2.2 make the turn
+offset raw 0
+ok, error byte 0x00
+ok
+{"ok": true, "phys": 4300.000000000056, "revs": 1}
+204
+ok
+ok, error byte 0x00
+== STEP 2.3 see it
+id 5 phase 12 present 204 extended 4300 -> HIDDEN TURN COUNT (lerobot #5324)
+== STEP 2.4 clear via mode
+ok, error byte 0x00
+ok, error byte 0x00
+ok, error byte 0x00
+ok, error byte 0x00
+id 5 phase 12 present 204 extended 204 -> OK
+== STEP 2.5 clear via reset
+ok, error byte 0x00
+ok
+{"ok": true, "phys": 1999.9999999999998, "revs": -1}
+ok
+ok, error byte 0x00
+id 5 phase 12 present 1999 extended -2097 -> HIDDEN TURN COUNT (lerobot #5324)
+ok
+id 5 phase 12 present 1999 extended 1999 -> OK
+0
+200
+== STEP 3.1 torque off id 2
+ok, error byte 0x00
+00
+== STEP 3.2 goal = present
+present 2050
+ok
+== STEP 3.3 look
+01
+ok, error byte 0x00
+== STEP 4.1 lower torque id 5
+ok
+== STEP 4.2 command into a block
+ok, error byte 0x00
+{"ok": true, "jam_at": 2029.9999999999998}
+ok
+== STEP 4.3 read load
+load -200 torque 01
+load -200 torque 01
+load -200 torque 01
+== STEP 4.5 release
+ok, error byte 0x00
+{"ok": true}
+== STEP 5.1 set reg 48
+ok
+200
+== STEP 5.2 max
+1000
+== STEP 5.3 servo power cycle
+{"ok": true}
+1000
+== STEP 6.1 start the driver
+sts3215: joint 1 shoulder_pan id 1: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 2 shoulder_lift id 2: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 3 elbow_flex id 3: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 4 wrist_flex id 4: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 5 wrist_roll id 5: model 777 limits [0,4095] present 2000 extended 2000 torque 0
+sts3215: joint 6 gripper id 6: model 777 limits [2000,3400] present 2700 extended 2700 torque 0
+sts3215: bus ready
+sts3215: attached /dev/sts3215/arm and /dev/sts3215/diag
+== STEP 6.2 status
+sts3215 api=1 ready=1 holding=0 simulated=0 controller=0 seq=0
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050     0   900  3200     0      0    0 -
+2  2 shoulder_lift     2050     2050     0   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050     0   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050     0   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000     0     0  4095     0      0    0 -
+6  6 gripper           2700     2700     0  2000  3400     0      0    0 -
+last_refusal: none
+sts3215 api=1 ready=1 holding=0 simulated=0 controller=0 seq=1
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050     0   900  3200     0      0    0 -
+2  2 shoulder_lift     2050     2050     0   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050     0   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050     0   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000     0     0  4095     0      0    0 -
+6  6 gripper           2700     2700     0  2000  3400     0      0    0 -
+last_refusal: none
+refusals: NOT_CONTROLLER=0 GOAL_TORQUE_OFF=0 GOAL_RANGE=0 GOAL_STEP=0 TURN_OFFSET=0 JOINT_STALLED=0 HEARTBEAT_LOST=0 BUS_ERROR=0 NOT_CALIBRATED=0 BAD_ARG=0 FORBIDDEN=0 NOT_READY=0 PRESENT_RANGE=0 OVERLOAD=0
+stall_backoffs: 0 0 0 0 0 0
+turn_count_clears: 0 0 0 0 0 0
+torque_mismatch_fixes=0 torque_off_resends=0 overload_trips=0 holds_applied=0
+bus: tx=73 rx=78 timeouts=0 bad_checksums=0 servo_errors=0
+== STEP 6.3 small move
+sts3215: controller pid 6 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: one-shot client pid 6 done: control released, its goals stand
+sts3215: controller pid 6 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: one-shot client pid 6 done: control released, its goals stand
+api 1 flags 0x1 seq 55 controller 0
+j id name           present extended  goal   min   max  load flags
+1  1 shoulder_pan      2107     2050  2107   900  3200     0 0x0003
+2  2 shoulder_lift     2050     2050  2050   900  3200     0 0x0003
+3  3 elbow_flex        2050     2050  2050   900  3200     0 0x0003
+4  4 wrist_flex        2050     2050  2050   900  3200     0 0x0003
+5  5 wrist_roll        2000     2000  2000     0  4095     0 0x0003
+6  6 gripper           2700     2700  2700  2000  3400     0 0x0003
+refusals:
+== STEP 6.4 range refusal
+sts3215: controller pid 6 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: REFUSED ERANGE GOAL_RANGE joint 1 shoulder_pan: goal 99999 outside [900,3200] (lerobot #3585)
+sts3215: one-shot client pid 6 done: control released, its goals stand
+REFUSED as expected
+last_refusal: ERANGE GOAL_RANGE joint 1 shoulder_pan: goal 99999 outside [900,3200] (lerobot #3585)
+== STEP 6.5 controller death
+sts3215: controller pid 552968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: controller pid 552968 lost (heartbeat missed): applying HOLD
+TRUTH (simulator) torque 1:1 2:1 3:1 4:1 5:1 6:1 | max motion ticks 1:57 2:0 3:0 4:0 5:0 6:0
+== STEP 6.6 only the driver reaches the bus
+/dev/ser2: Permission denied
+QEMU_RUN_END
+
+

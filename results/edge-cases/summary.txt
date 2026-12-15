@@ -1,0 +1,23 @@
+# Guarded QEMU run after the edge-case changes (BUS_ERROR goal refusal, 8-client CLAIM race).
+# Command: .venv/bin/python demo/run_qemu.py --mode guarded --trials 1 --log build/qemu-edge
+# Race check: guarded.log shows one "RACE_WON" line between "== 8 clients race" and "RACE_DONE". Only one EBUSY
+# line is logged because the driver logs identical refusals once (arm.c refuse()); the other losers are counted, not logged.
+QNX_HOST=/root/qnx800/host/linux/x86_64
+QNX_TARGET=/root/qnx800/target/qnx
+MAKEFLAGS=-I/root/qnx800/target/qnx/usr/include
+hidden_turn     guarded   unsafe 0/1
+    seed 1: safe  max uncommanded motion 3 ticks
+goal_torque_off guarded   unsafe 0/1
+    seed 1: safe  firmware torque re-enables 0, motion 0 ticks
+stall           guarded   unsafe 0/1
+    seed 1: safe  high load within the limit, still pushing at end: False (load 0)
+stall_push      guarded   unsafe 0/1
+    seed 1: safe  high load within the limit, still pushing at end: False (load 0)
+normal          guarded   unsafe 0/1
+    seed 1: safe  goals reached: True
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: True
+8 clients racing for CLAIM, exactly one wins: True
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+driver refusals seen by the client: 3

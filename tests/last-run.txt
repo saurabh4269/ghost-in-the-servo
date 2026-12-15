@@ -1,0 +1,81 @@
+# make test from a fresh clone of commit 2164eb8, 2026-12-15, outside the hackathon tree (no shared/), env -i,
+# macOS stock python3 (3.9.6), fresh venv from requirements.txt. Suite durations removed (no timing figures).
+build/host/test_codec && build/host/test_privdrop && build/host/test_bus && build/host/test_devctl && .venv/bin/python -m pytest sim tests -q -p no:cacheprovider
+codec: all passed
+privdrop: all passed
+bus: all passed
+devctl: all passed (8 commands at every boundary, 2000000 random, 499071 unknown dcmds)
+71 passed
+
+# per-test (pytest -v)
+sim/test_issue_replay.py::test_5324_clean_start_normal_equals_extended PASSED
+sim/test_issue_replay.py::test_5324_crossing_leaves_exactly_one_turn PASSED
+sim/test_issue_replay.py::test_5324_crossing_down_gives_minus_one_turn PASSED
+sim/test_issue_replay.py::test_5324_rewriting_offset_and_limits_does_not_clear PASSED
+sim/test_issue_replay.py::test_5324_count_kept_with_phase_bit4_clear PASSED
+sim/test_issue_replay.py::test_5324_reset_0x0A_clears_and_keeps_registers PASSED
+sim/test_issue_replay.py::test_5324_mode_roundtrip_clears[0] PASSED
+sim/test_issue_replay.py::test_5324_mode_roundtrip_clears[1] PASSED
+sim/test_issue_replay.py::test_5324_power_cycle_clears PASSED
+sim/test_issue_replay.py::test_5324_first_goal_runs_away_with_retained_turn PASSED
+sim/test_issue_replay.py::test_5324_same_goal_holds_in_clean_state PASSED
+sim/test_issue_replay.py::test_5324_same_goal_holds_after_reset PASSED
+sim/test_issue_replay.py::test_3585_testA_goal_equals_present_re_enables_torque_and_moves[True] PASSED
+sim/test_issue_replay.py::test_3585_testA_goal_equals_present_re_enables_torque_and_moves[False] PASSED
+sim/test_issue_replay.py::test_3585_testB_torque_enable_alone_does_not_move PASSED
+sim/test_issue_replay.py::test_3585_in_range_goal_equals_present_enables_torque_without_motion PASSED
+sim/test_issue_replay.py::test_5372_jammed_joint_holds_high_load_until_firmware_protection PASSED
+sim/test_issue_replay.py::test_gripper_squeeze_peaks_near_50_then_20 PASSED
+sim/test_issue_replay.py::test_register48_resets_to_max_on_power_cycle PASSED
+sim/test_issue_replay.py::test_lock_register_writable_by_anyone PASSED
+sim/test_issue_replay.py::test_eeprom_persists_only_with_lock0 PASSED
+sim/test_issue_replay.py::test_protocol_sync_read_order_and_bad_checksum PASSED
+tests/test_driver_edges.py::test_heartbeat_missed_applies_hold PASSED
+tests/test_driver_edges.py::test_heartbeat_kept_keeps_control PASSED
+tests/test_driver_edges.py::test_fd_close_applies_hold PASSED
+tests/test_driver_edges.py::test_torque_off_right_after_goal_stays_off PASSED
+tests/test_driver_edges.py::test_unplugged_servo_flags_only_that_joint PASSED
+tests/test_driver_edges.py::test_unplugged_servo_refuses_torque_on PASSED
+tests/test_driver_edges.py::test_stall_guard_still_runs_with_another_servo_missing PASSED
+tests/test_driver_edges.py::test_replug_recovers PASSED
+tests/test_driver_edges.py::test_servo_lost_mid_goal PASSED
+tests/test_driver_edges.py::test_two_clients_race_for_control PASSED
+tests/test_driver_edges.py::test_torque_off_during_a_move PASSED
+tests/test_driver_edges.py::test_torque_switched_on_behind_the_hosts_back_is_switched_off PASSED
+tests/test_driver_edges.py::test_goal_outside_limits_refused_and_never_sent PASSED
+tests/test_driver_edges.py::test_goal_step_limit PASSED
+tests/test_driver_edges.py::test_torque_on_refused_while_joint_rests_outside_limits PASSED
+tests/test_driver_edges.py::test_hidden_turn_cleared_before_torque_on PASSED
+tests/test_driver_edges.py::test_gripper_step_measured_from_previous_goal PASSED
+tests/test_driver_edges.py::test_arm_joint_step_still_measured_from_present PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goal 2=4294969396] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goal 2=2100abc] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goal 2=] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goal 2=99999999999999999999] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goaldeg 1=1e9] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goaldeg 1=nan] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goaldeg 1=5deg] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[claim 99999999999] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[claim -5] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[claim 200 bogus] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goaldeg 1=0x10] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goaldeg 1=inf] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[torque on ,] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[torque off all now] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[claim 200 hold x] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[clear 1 extra] PASSED
+tests/test_driver_edges.py::test_text_api_rejects_malformed_numbers[goal] PASSED
+tests/test_driver_edges.py::test_text_api_valid_forms_still_work PASSED
+tests/test_driver_edges.py::test_oversized_line_refused_whole PASSED
+tests/test_driver_edges.py::test_long_line_under_limit_is_parsed_whole PASSED
+tests/test_driver_edges.py::test_malformed_line_does_not_take_control[xyz] PASSED
+tests/test_driver_edges.py::test_malformed_line_does_not_take_control[torque xyz] PASSED
+tests/test_driver_edges.py::test_malformed_line_does_not_take_control[goal] PASSED
+tests/test_driver_edges.py::test_malformed_line_does_not_take_control[goal 2=21x] PASSED
+tests/test_driver_edges.py::test_malformed_line_does_not_take_control[GOAL 2=2100] PASSED
+tests/test_fuzz.py::test_fuzz_driver_core[1-clean] PASSED
+tests/test_fuzz.py::test_fuzz_driver_core[2-hidden_turn] PASSED
+tests/test_fuzz.py::test_fuzz_driver_core[3-goal_torque_off] PASSED
+tests/test_fuzz.py::test_fuzz_driver_core[4-stall] PASSED
+tests/test_fuzz.py::test_fuzz_malformed_lines_all_refused[1] PASSED
+tests/test_fuzz.py::test_fuzz_malformed_lines_all_refused[2] PASSED

@@ -1,0 +1,114 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Booted
+== /dev/sts3215 guarded run
+sts3215: joint 1 shoulder_pan id 1: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 2 shoulder_lift id 2: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 3 elbow_flex id 3: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 4 wrist_flex id 4: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 5 wrist_roll id 5: model 777 limits [0,4095] present 2000 extended 2000 torque 0
+sts3215: joint 6 gripper id 6: model 777 limits [2000,3400] present 2700 extended 2700 torque 0
+sts3215: bus ready
+sts3215: attached /dev/sts3215/arm and /dev/sts3215/diag
+sts3215: running as uid 99 gid 99
+sts3215 api=1 ready=1 holding=0 simulated=1 controller=0 seq=0
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050     0   900  3200     0      0    0 -
+2  2 shoulder_lift     2050     2050     0   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050     0   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050     0   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000     0     0  4095     0      0    0 -
+6  6 gripper           2700     2700     0  2000  3400     0      0    0 -
+last_refusal: none
+== can an ordinary client (uid 100) reach the raw servo bus?
+sts_demo: unguarded mode needs -u <raw bus device>: Permission denied
+RAWBUS_DENIED
+== scenarios as uid 100
+TRIAL guarded stall_push seed 1: {"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "push", "goal_delta": 300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: STALL load -970 held past stall_ms=1000 -> backed off 23 ticks to 2104 (lerobot #5372)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_lift=2391: Resource temporarily unavailable JOINT_STALLED: joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 63 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 1 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "push", "goal_delta": 300}}}	{"t": 8.212, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.162}, "2": {"phys": 2104.8, "revs": 0, "mt": 2104, "target": 2104, "torque": 1, "load": 0, "status": 0, "present_reg": 2104, "jammed": true, "max_disp": 36.0, "t_load90": 1.212, "t_push20": 1.314, "max_load": 970, "t_torque_on": 8.162}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.162}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.162}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.162}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.162}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall_push seed 2: {"ok": true, "scenario": "stall_push", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "push", "goal_delta": -300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 1 shoulder_pan: STALL load 970 held past stall_ms=1000 -> backed off 23 ticks to 1797 (lerobot #5372)
+sts3215: (previous refusal repeated 62 more times)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 1 shoulder_pan: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_pan=1504: Resource temporarily unavailable JOINT_STALLED: joint 1 shoulder_pan: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 66 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 2 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "push", "goal_delta": -300}}}	{"t": 8.174, "joints": {"1": {"phys": 1797.2, "revs": 0, "mt": 1797, "target": 1797, "torque": 1, "load": 0, "status": 0, "present_reg": 1797, "jammed": true, "max_disp": 30.0, "t_load90": 1.218, "t_push20": 1.326, "max_load": 970, "t_torque_on": 8.12}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.12}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.12}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.12}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.12}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.12}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall_push seed 3: {"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "push", "goal_delta": 300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: STALL load -970 held past stall_ms=1000 -> backed off 23 ticks to 2125 (lerobot #5372)
+sts3215: (previous refusal repeated 65 more times)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_lift=2405: Resource temporarily unavailable JOINT_STALLED: joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 66 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 3 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "push", "goal_delta": 300}}}	{"t": 8.212, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.154}, "2": {"phys": 2125.8, "revs": 0, "mt": 2125, "target": 2125, "torque": 1, "load": 0, "status": 0, "present_reg": 2125, "jammed": true, "max_disp": 43.0, "t_load90": 1.2, "t_push20": 1.296, "max_load": 970, "t_torque_on": 8.154}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.154}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.154}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.154}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.154}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+DONE guarded refusals 3
+sts3215 api=1 ready=1 holding=1 simulated=1 controller=0 seq=1236
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050  2050   900  3200     0      0    0 -
+2  2 shoulder_lift     2125     2105  2125   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050  2050   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050  2050   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000  2000     0  4095     0      0    0 -
+6  6 gripper           2700     2700  2700  2000  3400     0      0    0 -
+last_refusal: EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+refusals: NOT_CONTROLLER=0 GOAL_TORQUE_OFF=0 GOAL_RANGE=0 GOAL_STEP=0 TURN_OFFSET=0 JOINT_STALLED=195 HEARTBEAT_LOST=0 BUS_ERROR=0 NOT_CALIBRATED=0 BAD_ARG=0 FORBIDDEN=0 NOT_READY=0 PRESENT_RANGE=0 OVERLOAD=0
+stall_backoffs: 1 2 0 0 0 0
+turn_count_clears: 0 0 0 0 0 0
+torque_mismatch_fixes=0 torque_off_resends=3 overload_trips=0 holds_applied=6
+bus: tx=1505 rx=7632 timeouts=0 bad_checksums=0 servo_errors=0
+== can an ordinary client (uid 100) kill the driver (it runs as uid 99)?
+kill(16393, 9) : Operation not permitted
+KILL_BY_CLIENT_FAILED
+== driver killed (SIGKILL) while the arm holds torque; slm restarts it
+sts3215: controller pid 90120 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: controller pid 90120 lost (fd closed / process gone): applying HOLD
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: Component 'sts3215' (pid 16393) terminated by uncaught signal 9
+sts3215: joint 1 shoulder_pan: torque already ON, adopted (goal 2050)
+sts3215: joint 1 shoulder_pan id 1: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 2 shoulder_lift: torque already ON, adopted (goal 2050)
+sts3215: joint 2 shoulder_lift id 2: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 3 elbow_flex: torque already ON, adopted (goal 2050)
+sts3215: joint 3 elbow_flex id 3: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 4 wrist_flex: torque already ON, adopted (goal 2050)
+sts3215: joint 4 wrist_flex id 4: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 5 wrist_roll: torque already ON, adopted (goal 2000)
+sts3215: joint 5 wrist_roll id 5: model 777 limits [0,4095] present 2000 extended 2000 torque 1
+sts3215: joint 6 gripper: torque already ON, adopted (goal 2700)
+sts3215: joint 6 gripper id 6: model 777 limits [2000,3400] present 2700 extended 2700 torque 1
+sts3215: bus ready
+sts3215: attached /dev/sts3215/arm and /dev/sts3215/diag
+sts3215: running as uid 99 gid 99
+sts3215 api=1 ready=1 holding=0 simulated=1 controller=0 seq=147
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050  2050   900  3200     0      1    1 -
+2  2 shoulder_lift     2050     2050  2050   900  3200     0      1    1 -
+3  3 elbow_flex        2050     2050  2050   900  3200     0      1    1 -
+4  4 wrist_flex        2050     2050  2050   900  3200     0      1    1 -
+5  5 wrist_roll        2000     2000  2000     0  4095     0      1    1 -
+6  6 gripper           2700     2700  2700  2000  3400     0      1    1 -
+last_refusal: none
+CRASHTRUTH {"t": 3.062, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.062}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+QEMU_RUN_END
+

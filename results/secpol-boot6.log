@@ -1,0 +1,24 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Booted
+onon::  Not supportedNot supported  ((/proc/boot/devc-ser8250/proc/boot/devc-ser8250))
+
+Unable to access "/dev/ser2" (2)
+Unable to access "/dev/ser3" (2)
+on: Not supported (/proc/boot/pipe)
+Unable to access "/dev/pipe" (2)
+== /dev/sts3215 guarded run
+/dev/ser2: No such file or directory
+on: Not supported (slm)
+Unable to access /dev/sts3215/arm
+cat: /dev/sts3215/arm: No such file or directory
+== can an ordinary client (uid 100) reach the raw servo bus?
+/proc/boot/run.sh[8]: can't create pipe - try again
+
+[qemu-boot] missing: ['QEMU_RUN_END']

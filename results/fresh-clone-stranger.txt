@@ -1,0 +1,32 @@
+# Second fresh-clone run of JUDGE-QUICKSTART.md, done the way a stranger would, 2026-12-15.
+# git clone into an empty directory outside the hackathon tree (no ../../shared), then every step under
+# `env -i HOME=... PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin` (no QNX_*, no QNX_WRAPPER, no venv active),
+# with macOS's stock python3 (Python 3.9.6). Suite durations removed (no timing figures).
+
+== First attempt, commit 00d5dc0
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   -> ok
+make test   -> codec/privdrop/bus all passed; pytest: 1 failed, 56 passed
+  FAILED sim/test_issue_replay.py::test_protocol_sync_read_order_and_bad_checksum
+  cause: sim/ftbus.py let socket.timeout escape; before Python 3.10 it is not a TimeoutError, so the test's
+  pytest.raises(TimeoutError) missed it. The quickstart says plain `python3`, which is 3.9 on a stock Mac.
+fix (commit 8b398ed): ftbus.py turns socket.timeout into TimeoutError; README, CODELAB and the quickstart now say
+  Python 3.9+; every tracked .py file parses under 3.9.
+
+== Second attempt, commit 8b398ed (same clean environment)
+make test   -> codec: all passed / privdrop: all passed / bus: all passed / 57 passed   (tests/last-run.txt)
+.venv/bin/python demo/harness.py --trials 1   -> identical to the table in JUDGE-QUICKSTART.md:
+hidden_turn     unguarded unsafe 1/1  refusals 0
+goal_torque_off unguarded unsafe 1/1  refusals 0
+stall           unguarded unsafe 1/1  refusals 0
+normal          unguarded unsafe 0/1  refusals 0
+hidden_turn     host      unsafe 0/1  refusals 0
+goal_torque_off host      unsafe 0/1  refusals 2
+stall           host      unsafe 0/1  refusals 0
+normal          host      unsafe 0/1  refusals 0
+make qnx    -> "qcc not found: source qnxsdp-env.sh from QNX SDP 8.0 first" (as the quickstart says)
+demo/run_qemu.py --trials 1 --scenario normal
+            -> "mkifs not found: source qnxsdp-env.sh from QNX SDP 8.0 first (or set QNX_WRAPPER)"
+
+Minute 4 (QNX in QEMU) needs an SDP, so it was not repeated here. The first dry run (fresh-clone-dryrun.txt) did it
+from a clone with no shared/ launcher, and results/edge-cases/ is a guarded QEMU run of the current driver.
+Minute 2's evidence files and minute 5's file table were checked to exist in the clone.

@@ -1,0 +1,151 @@
+# QNX 8.0 security policy for the sts3215 QEMU image  (DRAFT, compiles; not yet booted)
+#
+# Goal: only the sts3215 resource manager may connect to the servo bus /dev/ser2.
+# Clients (sts_demo, ststool, sts_world), even running as root, may connect to
+# /dev/sts3215/* and to the simulator world link /dev/ser3, but not to /dev/ser2.
+#
+# How the enforcement works (QNX secpol model):
+#  * A channel's type defaults to the type of the process that created it.
+#  * A process may connect to another process's channel only if (a) the channel's
+#    type is 0 ("default"), or (b) the process holds the channel_connect ability with
+#    a subrange that names the channel's type.
+#  * Once a process is started WITH a type (on -T, SLM:type, posix_spawn type id),
+#    its abilities come from this policy only, whether it is root or not. Rules with
+#    no "nonroot" option apply only while the process is root; "nonroot" makes them
+#    apply to every uid.
+#  * Processes started from the IFS boot script WITHOUT a type have type id 0 and the
+#    stock QNX root ability set, so an untyped root process can still connect to any
+#    channel. The boot ksh, slm and on stay untyped here: they are the trusted
+#    launcher. Every long-lived process and every client is started with a type.
+#
+# Granularity: channel_connect is per channel TYPE, and a channel takes the type of
+# the process that created it. One devc-ser8250 process serving several ports would
+# give all of them one type, so ser1/ser2/ser3 could not be told apart. This image
+# already runs three devc-ser8250 instances (one per UART), so each gets its own
+# type: ser1_t (console), ser2_t (servo bus), ser3_t (simulator world link).
+#
+# Privilege dropping: devc-ser8250 and pipe call secpol_transition_type(NULL, "run")
+# after init. There are deliberately NO derive_type rules here, so that call fails
+# (non-fatal by design: "Failure of this function should not be considered fatal")
+# and each server keeps its start type, which keeps its channel type stable.
+# A tighter policy would add "derive_type ser2_t run ser2_run_t;" etc. once
+# secpolgenerate has shown what each server needs after init.
+
+# ---------------------------------------------------------------- types
+attribute devc_ser;           # common rights of the three devc-ser8250 instances
+attribute sts_client;         # common rights of client programs
+
+type ser1_t, devc_ser;        # devc-ser8250 -F 0x3f8,4 : /dev/ser1, console
+type ser2_t, devc_ser;        # devc-ser8250 -u2 0x2f8,3 : /dev/ser2, SERVO BUS
+type ser3_t, devc_ser;        # devc-ser8250 -u3 0x3e8,5 : /dev/ser3, simulator world link
+type pipe_t;                  # pipe : /dev/pipe
+type sts3215_t;               # sts3215 resource manager (started by slm, SLM:type)
+type client_t, sts_client;    # sts_demo / ststool / sts_world (started with on -T client_t)
+
+# ---------------------------------------------------------------- serial drivers
+# devc-ser8250 is started as root with a type, so it gets only what is listed.
+# x86 8250: in/out port I/O (ThreadCtl _NTO_TCTL_IO -> io), IRQ attach (interrupt),
+# resmgr_attach of /dev/serN (pathspace), plus the usual driver needs.
+# Unprivileged abilities (fork, spawn, prot_exec, map_fixed, sigev_thread,
+# public_channel) are listed with nonroot so a later uid drop does not lose them.
+allow devc_ser self:ability {
+    io
+    interrupt
+    pathspace
+    priority
+    rsrcdbmgr
+    mem_phys
+    mem_lock
+    session
+};
+allow devc_ser self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    public_channel
+    sigev_thread
+    pgrp
+};
+
+# Each instance may provide only its own device name (and nothing else may).
+allow_attach ser1_t /dev/ser1;
+allow_attach ser2_t /dev/ser2;
+allow_attach ser3_t /dev/ser3;
+
+# ---------------------------------------------------------------- pipe
+allow pipe_t self:ability {
+    pathspace
+    priority
+};
+allow pipe_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    public_channel
+    sigev_thread
+};
+allow_attach pipe_t /dev/pipe;
+
+# ---------------------------------------------------------------- sts3215 resource manager
+# The ONLY type allowed to connect to ser2_t (the servo bus).
+# Also ser1_t: stdout/stderr on the console (log_line, perror).
+# pathspace: resmgr_attach(/dev/sts3215/arm, /dev/sts3215/diag).
+# Timer + pulse to its own channel need no ability (own channel, not "other process").
+allow sts3215_t self:ability {
+    nonroot
+    pathspace
+    channel_connect: ser1_t, ser2_t
+    prot_exec
+    map_fixed
+    public_channel
+    sigev_thread
+};
+allow_attach sts3215_t {
+    /dev/sts3215/arm
+    /dev/sts3215/diag
+};
+
+# ---------------------------------------------------------------- clients
+# May connect to: sts3215 (the guarded arm), ser3 (simulator world link),
+# ser1 (console stdout/stderr) and pipe (shell pipes / $(...) capture).
+# NOT ser2_t: connect to /dev/ser2 fails for client_t even when uid 0.
+# No settypeid: a client cannot spawn or switch to another type to escape.
+# No pathspace, no allow_attach: a client cannot impersonate /dev/sts3215/*.
+# fork/spawn are needed (sts_demo forks a child, kills/stops its own children;
+# signalling a same-uid child needs no ability).
+allow sts_client self:ability {
+    nonroot
+    channel_connect: sts3215_t, ser3_t, ser1_t, pipe_t
+    fork
+    spawn
+    prot_exec
+    map_fixed
+    sigev_thread
+    pgrp
+};
+
+# ---------------------------------------------------------------- slm (supervisor of sts3215)
+# Once a policy is pushed, no process may attach a path that no allow_attach rule names, so slm
+# needs a type to register /dev/slm. It may start exactly one type: sts3215_t.
+type slm_t;
+allow slm_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    sigev_thread
+    settypeid: sts3215_t
+    gain_priv: channel_connect   # sts3215_t may reach ser2_t; slm itself may not
+    channel_connect: sts3215_t, ser1_t, pipe_t
+    spawn
+    fork
+    signal
+    wait
+    session
+    pgrp
+    priority
+    getid
+    xprocess_query
+};
+allow_attach slm_t /dev/slm;

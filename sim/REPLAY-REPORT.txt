@@ -1,0 +1,7 @@
+#5324 run1 clean (normal, extended): sim (868, 868)   issue (868, 868)
+#5324 run1 after crossing + offset back: sim (2547, 6643)   issue (2548, 6644)
+#5324 Present_Position in velocity mode: sim 775   issue 776;  after round trip: sim (2547, 2547)  issue (2548, 2548)
+#5324 first goal 4 ticks away with retained turn (t, present, load): sim [(0.0, 2547, 0), (0.034, 2546, 31), (0.065, 2543, 91), (0.099, 2533, 161), (0.134, 2513, 244), (0.168, 2483, 326), (0.203, 2440, 419), (0.237, 2388, 502)]
+       issue: (0.063,2073,56) (0.110,2073,152) (0.141,2068,244) (0.204,2059,368) (0.219,2039,508)
+#3585 TestA retained_turn=True: present 228 -> 3420, Goal reg 228, Torque_Enable 1, physical move 903 ticks   issue: 228 -> ~3472, Goal 228, TE 1, ~75 deg (~853 ticks)
+#3585 TestA retained_turn=False: present 228 -> 1138, Goal reg 228, Torque_Enable 1, physical move 911 ticks   issue: 228 -> ~3472, Goal 228, TE 1, ~75 deg (~853 ticks)

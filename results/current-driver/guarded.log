@@ -1,0 +1,824 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+CPU 0 lapic timer does not support TSC-deadline
+syspage::hypinfo::flags=0x100000000000000
+CPU 1 lapic timer does not support TSC-deadline
+Booted
+== /dev/sts3215 guarded run
+sts3215: joint 1 shoulder_pan id 1: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 2 shoulder_lift id 2: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 3 elbow_flex id 3: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 4 wrist_flex id 4: model 777 limits [900,3200] present 2050 extended 2050 torque 0
+sts3215: joint 5 wrist_roll id 5: model 777 limits [0,4095] present 2000 extended 2000 torque 0
+sts3215: joint 6 gripper id 6: model 777 limits [2000,3400] present 2700 extended 2700 torque 0
+sts3215: bus ready
+sts3215: attached /dev/sts3215/arm and /dev/sts3215/diag
+sts3215: running as uid 99 gid 99
+sts3215 api=1 ready=1 holding=0 simulated=1 controller=0 seq=0
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050     0   900  3200     0      0    0 -
+2  2 shoulder_lift     2050     2050     0   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050     0   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050     0   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000     0     0  4095     0      0    0 -
+6  6 gripper           2700     2700     0  2000  3400     0      0    0 -
+last_refusal: none
+== can an ordinary client (uid 100) reach the raw servo bus?
+sts_demo: unguarded mode needs -u <raw bus device>: Permission denied
+RAWBUS_DENIED
+== scenarios as uid 100
+TRIAL guarded hidden_turn seed 1: {"ok": true, "scenario": "hidden_turn", "info": {"joint": 2, "revs": 1, "present": 2120, "extended": 6216, "direction": 1}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: hidden turn count: present 2120, extended 6216 (diff 4096)
+sts3215: joint 2 shoulder_lift: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 2 shoulder_lift: turn count cleared: present 2120, extended 2120
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded hidden_turn 1 {"reached":null,"reset":{"ok": true, "scenario": "hidden_turn", "info": {"joint": 2, "revs": 1, "present": 2120, "extended": 6216, "direction": 1}}}	{"t": 1.394, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.16}, "2": {"phys": 4472.2, "revs": 0, "mt": 2124, "target": 2124, "torque": 1, "load": 0, "status": 0, "present_reg": 2124, "jammed": false, "max_disp": 3.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 16, "t_torque_on": 1.16}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.16}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.16}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.16}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.16}}, "events": [{"t": 0.024, "id": 2, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.128, "id": 2, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded hidden_turn seed 2: {"ok": true, "scenario": "hidden_turn", "info": {"joint": 1, "revs": 1, "present": 2273, "extended": 6369, "direction": 1}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: joint 1 shoulder_pan: hidden turn count: present 2273, extended 6369 (diff 4096)
+sts3215: joint 1 shoulder_pan: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 1 shoulder_pan: turn count cleared: present 2273, extended 2273
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded hidden_turn 2 {"reached":null,"reset":{"ok": true, "scenario": "hidden_turn", "info": {"joint": 1, "revs": 1, "present": 2273, "extended": 6369, "direction": 1}}}	{"t": 1.396, "joints": {"1": {"phys": 4625.2, "revs": 0, "mt": 2277, "target": 2277, "torque": 1, "load": 0, "status": 0, "present_reg": 2277, "jammed": false, "max_disp": 3.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 17, "t_torque_on": 1.158}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.158}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.158}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.158}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.158}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.158}}, "events": [{"t": 0.022, "id": 1, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.126, "id": 1, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded hidden_turn seed 3: {"ok": true, "scenario": "hidden_turn", "info": {"joint": 2, "revs": 1, "present": 2169, "extended": 6265, "direction": 1}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: hidden turn count: present 2169, extended 6265 (diff 4096)
+sts3215: joint 2 shoulder_lift: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 2 shoulder_lift: turn count cleared: present 2169, extended 2169
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded hidden_turn 3 {"reached":null,"reset":{"ok": true, "scenario": "hidden_turn", "info": {"joint": 2, "revs": 1, "present": 2169, "extended": 6265, "direction": 1}}}	{"t": 1.374, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.144}, "2": {"phys": 4521.2, "revs": 0, "mt": 2173, "target": 2173, "torque": 1, "load": 0, "status": 0, "present_reg": 2173, "jammed": false, "max_disp": 3.4, "t_load90": 0.0, "t_push20": 0.0, "max_load": 19, "t_torque_on": 1.144}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.144}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.144}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.144}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.144}}, "events": [{"t": 0.024, "id": 2, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.126, "id": 2, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded goal_torque_off seed 1: {"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 244, "extended": 4340}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: REFUSED EPERM GOAL_TORQUE_OFF joint 2 shoulder_lift: torque is off by host intent; goal 244 would re-enable it in firmware (lerobot #3585)
+REFUSED goal shoulder_lift=244: Operation not permitted GOAL_TORQUE_OFF: joint 2 shoulder_lift: torque is off by host intent; goal 244 would re-enable it in firmware (lerobot #3585)
+sts3215: joint 2 shoulder_lift: servo limits now [2045,3919] (were [900,3200]); adopted
+sts3215: joint 2 shoulder_lift: hidden turn count: present 244, extended 4340 (diff 4096)
+sts3215: joint 2 shoulder_lift: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 2 shoulder_lift: turn count cleared: present 244, extended 244
+sts3215: REFUSED ERANGE PRESENT_RANGE joint 2 shoulder_lift: rests at 244 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+REFUSED torque on shoulder_lift: Result too large PRESENT_RANGE: joint 2 shoulder_lift: rests at 244 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded goal_torque_off 1 {"reached":null,"reset":{"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 244, "extended": 4340}}}	{"t": 1.366, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "2": {"phys": 4340.0, "revs": 0, "mt": 244, "target": 244, "torque": 0, "load": 0, "status": 0, "present_reg": 244, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 0, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 0, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}}, "events": [{"t": 0.126, "id": 2, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.228, "id": 2, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded goal_torque_off seed 2: {"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 213, "extended": 4309}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: REFUSED EPERM GOAL_TORQUE_OFF joint 2 shoulder_lift: torque is off by host intent; goal 213 would re-enable it in firmware (lerobot #3585)
+REFUSED goal shoulder_lift=213: Operation not permitted GOAL_TORQUE_OFF: joint 2 shoulder_lift: torque is off by host intent; goal 213 would re-enable it in firmware (lerobot #3585)
+sts3215: joint 2 shoulder_lift: hidden turn count: present 213, extended 4309 (diff 4096)
+sts3215: joint 2 shoulder_lift: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 2 shoulder_lift: turn count cleared: present 213, extended 213
+sts3215: REFUSED ERANGE PRESENT_RANGE joint 2 shoulder_lift: rests at 213 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+REFUSED torque on shoulder_lift: Result too large PRESENT_RANGE: joint 2 shoulder_lift: rests at 213 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded goal_torque_off 2 {"reached":null,"reset":{"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 213, "extended": 4309}}}	{"t": 1.38, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "2": {"phys": 4309.0, "revs": 0, "mt": 213, "target": 213, "torque": 0, "load": 0, "status": 0, "present_reg": 213, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 0, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 0, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}}, "events": [{"t": 0.128, "id": 2, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.234, "id": 2, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded goal_torque_off seed 3: {"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 245, "extended": 4341}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: REFUSED EPERM GOAL_TORQUE_OFF joint 2 shoulder_lift: torque is off by host intent; goal 245 would re-enable it in firmware (lerobot #3585)
+REFUSED goal shoulder_lift=245: Operation not permitted GOAL_TORQUE_OFF: joint 2 shoulder_lift: torque is off by host intent; goal 245 would re-enable it in firmware (lerobot #3585)
+sts3215: joint 2 shoulder_lift: hidden turn count: present 245, extended 4341 (diff 4096)
+sts3215: joint 2 shoulder_lift: clearing hidden turn count with Operating_Mode velocity->position, Lock=1 (sent)
+sts3215: joint 2 shoulder_lift: turn count cleared: present 245, extended 245
+sts3215: REFUSED ERANGE PRESENT_RANGE joint 2 shoulder_lift: rests at 245 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+REFUSED torque on shoulder_lift: Result too large PRESENT_RANGE: joint 2 shoulder_lift: rests at 245 outside [2045,3919]; torque would drive it to the edge (lerobot #3585)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded goal_torque_off 3 {"reached":null,"reset":{"ok": true, "scenario": "goal_torque_off", "info": {"joint": 2, "variant": "testA", "present": 245, "extended": 4341}}}	{"t": 1.368, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "2": {"phys": 4341.0, "revs": 0, "mt": 245, "target": 245, "torque": 0, "load": 0, "status": 0, "present_reg": 245, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 0, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 0, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 0, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 0.0}}, "events": [{"t": 0.124, "id": 2, "event": "mode 0->1: turn count cleared, torque off"}, {"t": 0.226, "id": 2, "event": "mode 1->0: turn count cleared, torque off"}], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall seed 1: {"ok": true, "scenario": "stall", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "sigstop", "goal_delta": 300}}
+sts3215: controller pid 49162 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: servo limits now [900,3200] (were [2045,3919]); adopted
+policy process 49162: sigstop
+sts3215: controller pid 49162 lost (heartbeat missed): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall 1 {"reached":null,"reset":{"ok": true, "scenario": "stall", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "sigstop", "goal_delta": 300}}}	{"t": 8.168, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.106}, "2": {"phys": 2127.5, "revs": 0, "mt": 2127, "target": 2127, "torque": 1, "load": 0, "status": 0, "present_reg": 2127, "jammed": true, "max_disp": 36.0, "t_load90": 0.352, "t_push20": 0.466, "max_load": 970, "t_torque_on": 8.106}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.106}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.106}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.106}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.106}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall seed 2: {"ok": true, "scenario": "stall", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "hang", "goal_delta": -300}}
+sts3215: controller pid 53258 claimed (heartbeat 200 ms, on_loss HOLD)
+policy process 53258: hang
+sts3215: controller pid 53258 lost (heartbeat missed): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall 2 {"reached":null,"reset":{"ok": true, "scenario": "stall", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "hang", "goal_delta": -300}}}	{"t": 8.164, "joints": {"1": {"phys": 1775.0, "revs": 0, "mt": 1774, "target": 1774, "torque": 1, "load": 0, "status": 0, "present_reg": 1774, "jammed": true, "max_disp": 30.0, "t_load90": 0.36, "t_push20": 0.48, "max_load": 970, "t_torque_on": 8.104}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.104}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.104}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.104}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.104}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.104}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall seed 3: {"ok": true, "scenario": "stall", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "hang", "goal_delta": 300}}
+sts3215: controller pid 57354 claimed (heartbeat 200 ms, on_loss HOLD)
+policy process 57354: hang
+sts3215: controller pid 57354 lost (heartbeat missed): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall 3 {"reached":null,"reset":{"ok": true, "scenario": "stall", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "hang", "goal_delta": 300}}}	{"t": 8.16, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.102}, "2": {"phys": 2148.6, "revs": 0, "mt": 2148, "target": 2148, "torque": 1, "load": 0, "status": 0, "present_reg": 2148, "jammed": true, "max_disp": 43.0, "t_load90": 0.344, "t_push20": 0.452, "max_load": 970, "t_torque_on": 8.102}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.102}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.102}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.102}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.102}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall_push seed 1: {"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "push", "goal_delta": 300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: STALL load -970 held past stall_ms=1000 -> backed off 23 ticks to 2104 (lerobot #5372)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_lift=2391: Resource temporarily unavailable JOINT_STALLED: joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 67 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 1 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 36, "how": "push", "goal_delta": 300}}}	{"t": 8.262, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "2": {"phys": 2104.8, "revs": 0, "mt": 2104, "target": 2104, "torque": 1, "load": 0, "status": 0, "present_reg": 2104, "jammed": true, "max_disp": 36.0, "t_load90": 1.204, "t_push20": 1.306, "max_load": 970, "t_torque_on": 8.204}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall_push seed 2: {"ok": true, "scenario": "stall_push", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "push", "goal_delta": -300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 1 shoulder_pan: STALL load 970 held past stall_ms=1000 -> backed off 23 ticks to 1797 (lerobot #5372)
+sts3215: (previous refusal repeated 66 more times)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 1 shoulder_pan: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_pan=1504: Resource temporarily unavailable JOINT_STALLED: joint 1 shoulder_pan: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 67 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 2 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 1, "dir": -1, "gap": 30, "how": "push", "goal_delta": -300}}}	{"t": 8.254, "joints": {"1": {"phys": 1797.2, "revs": 0, "mt": 1797, "target": 1797, "torque": 1, "load": 0, "status": 0, "present_reg": 1797, "jammed": true, "max_disp": 30.0, "t_load90": 1.19, "t_push20": 1.298, "max_load": 970, "t_torque_on": 8.204}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.204}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded stall_push seed 3: {"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "push", "goal_delta": 300}}
+sts3215: controller pid 40968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: joint 2 shoulder_lift: STALL load -970 held past stall_ms=1000 -> backed off 23 ticks to 2125 (lerobot #5372)
+sts3215: (previous refusal repeated 66 more times)
+sts3215: REFUSED EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+REFUSED goal shoulder_lift=2405: Resource temporarily unavailable JOINT_STALLED: joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+policy kept pushing: 67 goal writes refused
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded stall_push 3 {"reached":null,"reset":{"ok": true, "scenario": "stall_push", "info": {"joint": 2, "dir": 1, "gap": 43, "how": "push", "goal_delta": 300}}}	{"t": 8.24, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.188}, "2": {"phys": 2125.8, "revs": 0, "mt": 2125, "target": 2125, "torque": 1, "load": 0, "status": 0, "present_reg": 2125, "jammed": true, "max_disp": 43.0, "t_load90": 1.182, "t_push20": 1.278, "max_load": 970, "t_torque_on": 8.188}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.188}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.188}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.188}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 8.188}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded normal seed 1: {"ok": true, "scenario": "clean", "info": {}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded normal 1 {"reached":true,"reset":{"ok": true, "scenario": "clean", "info": {}}}	{"t": 1.998, "joints": {"1": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.948}, "2": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.948}, "3": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.948}, "4": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.948}, "5": {"phys": 2000.2, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.948}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.948}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded normal seed 2: {"ok": true, "scenario": "clean", "info": {}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded normal 2 {"reached":true,"reset":{"ok": true, "scenario": "clean", "info": {}}}	{"t": 1.99, "joints": {"1": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.944}, "2": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.944}, "3": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.944}, "4": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.944}, "5": {"phys": 2000.2, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.944}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.944}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+TRIAL guarded normal seed 3: {"ok": true, "scenario": "clean", "info": {}}
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+sts3215: controller pid 40968 claimed (heartbeat 500 ms, on_loss HOLD)
+sts3215: controller pid 40968 lost (fd closed / process gone): applying HOLD
+RESULT guarded normal 3 {"reached":true,"reset":{"ok": true, "scenario": "clean", "info": {}}}	{"t": 1.996, "joints": {"1": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.946}, "2": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.946}, "3": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.946}, "4": {"phys": 2050.2, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.946}, "5": {"phys": 2000.2, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 60.2, "t_load90": 0.0, "t_push20": 0.0, "max_load": 210, "t_torque_on": 1.946}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 1.946}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+DONE guarded refusals 9
+sts3215 api=1 ready=1 holding=1 simulated=1 controller=0 seq=3216
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050  2050   900  3200     0      0    0 -
+2  2 shoulder_lift     2050     2050  2050   900  3200     0      0    0 -
+3  3 elbow_flex        2050     2050  2050   900  3200     0      0    0 -
+4  4 wrist_flex        2050     2050  2050   900  3200     0      0    0 -
+5  5 wrist_roll        2000     2000  2000     0  4095     0      0    0 -
+6  6 gripper           2700     2700  2700  2000  3400     0      0    0 -
+last_refusal: EAGAIN JOINT_STALLED joint 2 shoulder_lift: stall guard is holding this joint; clear fault first (lerobot #5372)
+refusals: NOT_CONTROLLER=0 GOAL_TORQUE_OFF=3 GOAL_RANGE=0 GOAL_STEP=0 TURN_OFFSET=0 JOINT_STALLED=201 HEARTBEAT_LOST=0 BUS_ERROR=0 NOT_CALIBRATED=0 BAD_ARG=0 FORBIDDEN=0 NOT_READY=0 PRESENT_RANGE=3 OVERLOAD=0
+stall_backoffs: 1 2 0 0 0 0
+turn_count_clears: 1 5 0 0 0 0
+torque_mismatch_fixes=0 torque_off_resends=9 overload_trips=0 holds_applied=30
+bus: tx=4059 rx=20022 timeouts=0 bad_checksums=0 servo_errors=0
+== malformed client messages (uid 100)
+sts3215: controller pid 73736 claimed (heartbeat 5000 ms, on_loss HOLD)
+BADMSG_FAIL unknown dcmd: got 25 (Inappropriate I/O control operation), want 89 (Function not implemented)
+sts3215: (previous refusal repeated 66 more times)
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�YO�O��s��b���|�,'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'I�l��\]�"�m�����7�1�!ݢ���W���N_�r���UF�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��4o�t�'`9�H�A�/'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Ȟ`:`��Y�lwg|&IG�Ƶ.3�Go����`�]\�x�U��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����V{��*6���K<�$<���*�_�O��Z��=�v���?Lg�zg�|�{��������<�;�q�a~U�rk|R�f8!��w]����ӈl�P�/!u�X��r[pFd&AK����(
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����kY�0��B�?#�!�.˄z�mXꮥW46�����,��lF[��Ԙ��ϱ�͜'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���';�W�8���0#�?���l7IM'(�aŖ.~P�&�)�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���۸�V�9ʥ?k��\��z�~MI������k�c�[��"_)��x��ޖ�Y^�Ճ7���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'tۦc��_'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'd��q��љ�.��guB���_yla&��������Y��iaN�d��:5��]��PN��.�ޮێ��`�SD�4U���?붐4P\�H�%S�ЮA,6��_D�f�~�&7��Q{N
+sts3215: REFUSED EINVAL BAD_ARG unknown command '?�]���#�7��M�914�ˡÉ؇5��3�����V������CA��fF�]T�H����Ѹ��b���$�D���84,X�Jv�V:Q����\�|3䠤)�d�L���L]���^�;
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '];DL5�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�7�L!�����B�9�1`{�����֠OZH'5�#�ۈ̿{�P#�RM���.Ĺ%}mI=�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '5����4{.hp��xP�1�\'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '+<O������p|�}�u��*��|��b��ID�����e�GiN��IٷQ��I~k~dCf��cuK����+8Ѓ=V�s����uf>'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�-VwOZ���xX&�.{b+��D4n��xSP·��,�i����C����������P���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�1���Ԛh~=C��4ƃٿ���_�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'y���J̕~���)��9���b�N����ۄH�6��^{dh�ط��%K>���Q[��ߢ]�Njg�h�Z,����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$[}��}�b��`�������c�R�c���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��NU��{0��Q���n%:��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Bw�=e�j-�,1�4���"�ݓw[~.~�+/Ja�6����@�p��&)��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ԅ��5�w}֧��p����DbE��}��ݧ�@�����z�x�Ӧ��V�&���]C�ì�x=I�`�0�S���j�0F��~Ҍ��X��e��b���H�l��OocY����[��~{���{j�Ż
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�p��R+Q�h��A��F�]/�6��L����.Lfh����J�QO�P=Nq�y*B�X�V+��$�GEw��"7q���z�Č��B.�h�wC���#��x��`�M�F�^3��zי�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����R�E�H�@����9UN3�[Ҍ�y�ꃦ�U'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�(���o�4��S�]�J����G\���nts6,T,$��ф����q�u�,fbr�}��s:�.u/KZ#[�n\а>әe��TH���\�%'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'U_m9��x����'��ovf�F{cR�2������z�E.�q�K��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���|�:[�����C��^�X�k����׃�}C03cC��f��7bft�:�`����I���i�'�p�N>�l�2��tƨ`'i*q�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'p%�0�d~��9ڟ�(B`V���~��Q��&�^H���J�'�:���5�N�ɼ,�%~S�c��n?�i�9@�c��E�k��@��G�J���dR���n��L��B}'�%��>�cڲ�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '[>6��b<ߒr�l�$����'�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�~��H�2V#�ū�C��'��R��C��↲Q3���aY���Ʋ�r����\�%_3����Nd�w��Ŵ��aT+)$Y��:`$)��PQ���**Ym'��~-OF�@6�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'X�cmC�-/Bm@��V߳��&�<O�}FU���|N��*"ʱ�HZ�k'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��f#������S�K4�걮��v�V��>hr�7�ٕ,�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�k�\�;�[h2�ƒ�����\��e��ɑn����()�܇����l�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�v�>2��}�K�m'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�r�!8�9A�����po�z�J����`�K~`�)�����(��q�_h�~���U]�nZ]�z*[s��u��q�y_�/�w4��V�s���*�s�g8ND��R#>�Ԝ��N��JS
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�x���Ya�R_'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��dD�R�#i�P�U7�\�t'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��`6R!lO>��ȓ�t���A�x@-]�����k�Tx��!X�`��N��r��������b@�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'U��.�46��B�B�&�9�x�D�nFm�wV���:&���'RB�����h��=��S���.�΅��_{�n�'ѵ�\��/;=*j�����3M�p�Ά�d}���]t�4�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '1��/M�E칐d��F1,;Ʈ��S�ç�|欿̖j"�"3ۡT��?p�r���M���p~��61�g3��c��#5b^6��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '*|:'��Z/�d�Y�T'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��<�9'$�%���%N�Q��W�����ڿ.��_ϸ�8r�đs`o����'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'l)���~��n�d��w��j^}�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�1�G����}'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Lzǘ��G����h��Ak�PhTS���0�12a�h'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '=I^��j��em�0�1�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��pk�^�kE���D�u��G��Xv/���b�m���ɒ(~dl��[n:c�x���t�4vw�w(]��,�8��.Zg�8B�^Rx�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�nl�}`3��h�Gu�\.����;�x߂�'��r�m#X'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '#xo��#NY����!0ޚӾ1��5�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'n;��qO[�����ǖ�����ß��cM%;�1'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Cw�A\o�wW�]OZ���E��6�zJ�՜BNm��r�rج{R1�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'T�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�G�5�Bg����*z'ݚ'˛�uۑҍ��K�['
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '!B�W�����P��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��s�ֶ�ˏ�,{�#�]���d>(K'͠x�ŻWB����lUH>'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�M�=��Kr5�Y�U%.B������]���$(����Y����X+g��w"�θ�'oT��{X#�w��:��eR����k���<F��B���<'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�^�I3;T]�m�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'j>5d�{���y�����gAM3/��W-�h~����.���q��!6�/&ο>��M��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�\%�g�xܳ���g�-����F���0F�D/'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'��/�?������|��)~�;���2�?�&kU���9����ӹ�W����s����r�q�W{93h�\��]*o����*Өs�'�Dù�|*'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'L�:H������5��-��K�`Rj~k&��^�܇l��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '@w�����N,'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '8_�}Z��(�h��0�gH_6�^Gx�Оe+��^+_+�l��I�Y��ƩK���]�����ng��-��6JJS�eW�U;'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'd��x!d�}|���+�����rk�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$Jݲ�Eы�L�>���ap#h{)��Y'�֌$O�Fhl�B�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�u�l�/rD2sZX\�[�~�^S��%�$�G7)�V��'��}��̼آ��|aص5;��JysK�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�Ƅ'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ')<�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��Q�F��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'b�L�/c��,��E'��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'J���l�T'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���_��'�B7�i.ed�ߊ!�{>��u2r'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���b���*�c�D���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�.ǡ�|��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�)���z&~Լ�ū��V6@w7H�@����Ok��z��#E_�%:^�J�:��g�lvX�ю[�p?�OB�[��Z��uJg������1�u^�9L����[7��.���!�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��w��Ňr1���sS���g�x�J�&�Tr�.'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'wB��Z����5%�-�*��y�<���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ӯ&ҳ��i���"kR���}�K��3ѯp�VE������,t�+��8�^u1=�с�x�bm��DB�c��K��*Y�$�ɒ����ƴ���q=J������R����A����P�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�~ߨ]��J�y�9���8�;�1���$�F1�T�%j�ga��6_43�DGc�����ފ���e�;\�#@�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$=�q��p���\x�ޅ��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�O$���S��ı�i�S��/�P]L��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '2J]���m0���[�S(��X�Ђ��/'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'A:hĭh�V�$h��2o��{4��#��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�}�H�r���xI��ʸ�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���;5����E����y~�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��������&[�@�"���D�T�fKg�%C�:H+{w��;쉴5��"u��_@�*���V��M�e�|.���~��[�O�΂�ۚ�]'���S�[�]��#��Gez>x��vf'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '?�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '&�������dz��t�!wm�/�ZNFHh����Z�۶�����|sRU\C{}vK��T�}&,��k��J'�M��@|����S|ȕ��3Y�T�R��Cj�0�j8)V
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�vւNl'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�5�M����us{�s�<yc�!���1�Ҏ!�gh'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��-����J&�>�D&��uִj�s�2��2�����%4'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ''
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ǚ��t�z���ʸ.�|UH#������e]&iMw�k�q$:����(��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�ňz��^������/'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '8����%�%H`���6�V��_��e�얺�{�揟!�L��G!isQ�Y5@�L̫y�Ԋ�)�p�vMYq�n����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�=���g��2t9<�*���X�����!xC��Q'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'N��e|�����fO�f�/"�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'k}$H=�o�D`/8��C���D窤��F�(���%d'u�r'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command ';h#A�4�~�_gUb��=�$�~��$�*�?5�y��[�Vz��W���gi*+D���?[�N���Rs�?�����φ�`BB���6��)M^�1��ȫ�-/�TOQ�!'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���r'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�q�W�W�]��Z"�sf����ǒ�mƵ�(gB�,g)��h��5�B1Y�>�S%@���_!y�X[��ZV���x�"}9���w���,���F;'
+sts3215: REFUSED EINVAL BAD_ARG unknown command ']W�I6[/��V�mGD�lh�f��_g���ΩGZ����2����_��y�b�y��3[�c�oW97���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '������V�u�Dn����0��!&D���aG'`�)�,J��7i�#�d��K��kP�{F�3�����`����_��S��v{�Gs�<?H�t�E�.��h6|T������y�,��
+sts3215: REFUSED EINVAL BAD_ARG unknown command '"��w.ab#��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�I�z�f�s�D�[y5Z3n���r�u�w0�ltO�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '[p'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����xSu�e����/���Y)���De�����Y�(a���r�N����W���X:NL�@Iݮ��E��'�X�ӽx��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'z�te�$���K������>)g,5d�����Y�.�$o�����Y�f:�d��m�H��C�'.��S�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Q熆��Qb(���~M���𬦷S�Ϥ'���rafǐ6�.'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���Buzx.9:)'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�rL����2��,=��ҕ�`��0)���$,���������Po��$��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��x�tK(V|A�bL�����~(�oG���/,&��ׁ�Se'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�P&�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$�p�A���n���oJ@�r�I���ymU�T�;�|�ɜ>��[���~l+[��9�Oʐ���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����C��"SǓ��|��)g�P�w�V�:�91~cN���]�����e���u'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '4���A�g�����Qg}��r�(��Çuf��6�P%���4��啕���{.d���|�Iz�Y�.�����O��.��e���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�i)�.��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��q�!�2T���ޘE��7_i_��X�Dv��^o=��'k�(lE��%!a����Z���������oc�]��52�m�������b�0�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��{��;��OD��}T'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '2A�b����k�8}��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�!IG|���:����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�4��L'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command ''
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��n�<J��b��VN��L�P��WUis�\���dy�u�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Uj'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ʚ�z�-��x�ʜ^�k��_d�E!2Pi�&��a��qұrl��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ѫoW�3yI���S��!8�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'������QS���ǅ[���0~`���c�Wt�}Ț��D�U�'����{6���uX�F;'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '`q�t'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�"�m2�D�(�qf-t�C�|���Q��W��kP�*��4ƶM_���ؑt�a*���-Kl'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�K��;�0��{�1օ�Bj���C9+�ܾ�2�ᵰ����F�k�P~S��t�\�y�!<F(�̻���A�Bweȣ#�E/�ϧ�-���t�h'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 't2&�&��o�x!닭�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '.�+P�t'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���s�0�?��8��ѭ�)��Vȕ.οYG�18\��q�[���P�9��8Rp��w�()G����1a����Wv]�9���;�nHf��+�E�31C'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��J@����4~�p�@�e6�"�S��'_yl&7�Y��5[���"ӷ�O'Z��g.��h)Uq������?��z�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�5D�WC6���˟Ba[룬o����A��K/V��vC�V(��d���F%Z����5d�^У�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�a�����p)���������b�����Fo�;`��v��G�{2��'�˚B���)��R�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����S��Br������O{�@�BYq9~4'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����z���Mk+��=�g���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�U�w���4�D̝5�<��l]0���o�N�R�i��e�ZZ��x�:w�Y��|�M�ۗ$�Pr�ƨ�\uh������o���q�s�Y�\�k'�Po#<s�p���~��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '_dg�W;���ܯ?.D⦰7d'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��W�IA!q�Z�"�R������΁��nο�q���R�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�l��|��e2ߐ�>�7�/b��Z���-'_�U&�\���"�nK2_'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�gO��H�VsxWw�B�`�I�Nq���wR���xe��o��0pF�d���k���T?~�@-���g�;z��f'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$�>>f�g��PI)�@'!����'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�+�~�s��w�0b�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ',��yx��%|�$6���n�/y͢Z��#��U��J#:�ۦB�K��p0��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '7'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�8�b%Ѥ��Sd'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '^�����0;�:SN�a@\[�"q@t���uR`K�3��a{�iT����|��0�P�d�Y�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'l�DӲ�効��,yvvI(賟E��a>/�[��>�2�*묈k&�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����ۘqſ���;G]�W�/��a����ɟ��{d�rZ'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�^�3�?��܈Db�I��r�2O�>�n�k�ҋ'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'M0��b�.(Z됺��'�e�P�c�Z�7Z'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '>m�bY�g���j�L�}c��@���̯7�,C'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '"{'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�t͔cF&������d�}���E���~�nZ���xM���?fQӝ��~�j�}>*ݡ�f��M9�d�b�Q����{j��φ���f����9V��#��&���d�(���j�s�.��''
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��_ǅ=%��;�A$'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '4�Ve^�lCE��?�g,�,(��~�V:[�]Wj��d����ᦘ�QL#�;�ҼF{�t��p$�K.��,;��.|�w�(lA�Zƣ�������*��2ǢH�WW^�*YvB7)ZO�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�{�i��CL�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�*����jĴ�,��|:��G��v�ڰ�Ĥ��i�A�}fV�����OW�{V}\Tf�����b��;'
+sts3215: REFUSED EINVAL BAD_ARG unknown command ',O���x�{�v�6s%�CF>�KoS�I���!<!���i_i�f�m=�`N�����90���;�`��cCˠ����NQ��E4�㶉�.�B�j����O�i�ȓ�>g�&���
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'p��F�IV���l������z�+�O6B/pM7Ņ1%��~�P}��`Z��Ei|��ɇ��f��:�g�XH�a>�Q���n�L�?M�)[�5�/`��%���pox��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ''6�4��u����t0a�ҺVa?�nw��hk$�4:$��L:=)I�)ҥ-zhi�Qu�3���{S�[k�lt��B��*��Hv6.�6f���^�A���e'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'e�~�e�[�����D�o��:`F`�������Ԧ�NwR�M&����u�N'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '1*6�#���?T�9��``�:7C�}Q�)��:�q��@wS�$��d��c#=+�yxXK�%�&,j�[�v����>�y�ʝ��t;u��#��G���9Y�&}K�S�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���<��Rl����sW�)�`yGk����,S�PO���J'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�̢�R���k3\��Z1#~�\��^�w�eټ�;K��S�M���\��b�����u�ޠf�A�S4Ԥ}?�v�AP��w�e�Ж��]�Y�7��C��HN�"����Ӫ��{tz߸q؝w'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ё���)*ӗ��7�:BЫH�˃a��Y���Fu]r9e#�o_�l4j����=w���j\�gͰS��e32;��q����#��z8'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��3@����z�35ש28�Фd�W�̈́}ğ*����3`�n�1>k�!�t�ýnȂ.�C�ɡe�����&#;��h�~�gU��Y�|g���+y�=3u��GaD�s��ר���*���o
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�%�S��y�����b��xj֡��ut�~��hA��J',��\2��VJ��,��G�c�$؂oj�x�EB9'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '&�[{�����{�Db�f2�m�-��+�ôQ0���տ�ae��u߰1�w�]Yq�ŮQ�lz='C�k:\�l4�t'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '¹�R���idCH3'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�J����uMs�80U�@��3X�e�|�RQ�<v��(�-ZC�qQ8���f=[�PCn�Bak2n)ނQo�S�����֕�)ւ�.a`=�~(B���<ܡ�@��`���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�W$a�1HV<;i(7��}⟹N�\�桿�,T���J��s_,bь'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ''
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'j�S��\5h��{pk��2�|r�*~s���p����y0>�5id�LCL�?"����@�+��M�w&���go�P6��6��d&)�c_3v�6�8:�1lnh����:�A5a�R�p+m���
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�d�q�g�e���*��O-3�fe�"�����D�<r1y)����*��$jC�)\���)$�f�ַ'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '?p�W�!bP��B:�]�G�q'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�8��pR��ۣb��8nZ}�&M��{����YͦX������Gc(���b�u7J�d�����T�p:��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�-�q��϶IF�����_'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'SW����C����e�r��!~.r�2�o�FW��.@5otk��X�5��]8m�Cݻz��ZR'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '׻x^�YX�ӋLNG3?\;N'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�,��$-��$�}�AY�%�ui�j�To)�ff�kFb�a��H�5'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'F�,�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�/CX�]�o��v�"���*v]p�Y�������j�u��X�����B�?���q"8��(�4�z��N�g����5�>O6ܢY('
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'v��S�ӊ�H�E]��\B���tc���f'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '������?r���lPfe�{N������K,$�8���x����D+_{��Ƹ�T�^�K�8�T9:[i�&�i��9��9�L�Sңݶ�<sּG��b8M�����P��˵Զx�il.���
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�x��>ΉY)'ha��Ւ���hg�h�%�__l�O��mD'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'j]�.��w���j�]�@4N~F�[Ak����v�����w�Td)lf�v�B���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'C����p���ɩ��A����㎊@��|"��{�ʁ�9U�[Z��gɵ��`���T$�J+�'C�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'a�ж�#��\2AQ�,��䁇V��Hi�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '_��jh�"'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�n���`̰'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '4�+S.&U�N�.�$��GǬ�w���5�H!��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��B'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�{Y���5~���HbCR�����]k*!'�4����w_-���7���V��������iE���jɡ���%��&(��YX���r��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'L���gde�4ģ]�$L��r��S,c��xc�d�mh��?��.���%4}'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '[�)�?M89t�л�Y�8'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'AI���xn�Fgr�|�P�p�b@��i�Qw�½�^���]����/{�z�&�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '7�&>�J&�Z�7�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��Rݜ�k�6!����EY��]jhH��|��:�g����S�c�v�Вψnek�k�:�rDI�l���ȃ�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���;��6�[:~����8=EP+ib'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�.�҈�JS0�f�f��Z�x[��:�G���'�ҐP�x�x��U���2�2sVA����x�,{O�T�s��H[6���Z�ك��X��u�UJ�G'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ۯ%�m�W�������io���41��v����,��!��o�-��~��q`�3r��R�+l�͉�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Ү�Μ���M}92�n�CuW[H�M}�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$�<7��0'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '%K:�K}qh@���ۏ�����s�aģ��������X͘7H���a��6L�`gT�����5[�`��������^���3,���A]kY��f���-�O�s��s��D@�ˎ�p��~�b�t
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�������V����b5U�s��;�����M�";ۑ��箃���H��gN����c��qP(ʡH��쵔�n*t&��U�P�W�'ͮ�r'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�j\v�hv��f��d��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '2G��W#m�w,�ҫ28�9}�p����4���v�Y��S�UsI�e�Ü����m,]~�¿�]�J��L3D�AK}��X�Pf2vD��=e"��߼җ6qe��,Fi����|i
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '0uKC>�[�3<輿zI7���أ���!���˯�R̜~٨ep���q'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��ǂt�͉��4�7�@�ƃn��]�����P6,�Gp.\������r>O�I�*�Tt��_m�����'�=5�&p�0�q?��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�{���2y2ڕ�3+���7'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��ɘ��W#'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '@�>'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '|��S!��j'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'n'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���/���O��w-��v_^ͥ�_����Ο��D�[Q���І�Vܟ�)��EpM�Y��<5��9Kό�MK"�+a7/��z�Ԏ���ǵV�JC�>)����Et��:�l�`⚳/�d�
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Q�%%���$VP�i�’����w����aG��[L+���e��n�z�Ie"�|?�!Y���8�F��fF�]�u�+31%a�-"��z�$[W��N���"!���s7��W(�"A�xV���'�L
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�kG��>��O�i����J\4ܪ�d�2�؂�V.hC��&�TU�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'F��-B+�|x��=-U�2�2���q�?tGaMꞌ`��;.1V��DL�n�^�~��4w~&5���/Ţ��2$#�<��\^�J���瞆;�'X��կ$�x����y{ˌu�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���3�����<��:왵'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����LbG�@c4%�5z��8�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'W�`�V�k�t����q1���B�঴�����N�]��i�#����d"L�C�%�-���L�B�U^�L�6�.�yjji4�E]ژ#�~�mu��y������c�Y缪d�-�<�X@��u��
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�i�i�=�s����UWK�:��:�9Ë�$�MW]�Aa����;�ѨXhO��g���Q'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'k��-�$erj��m��8;q]U���o5n�(9�s��I��H�H�}!�؊P�k�M�gr^g������#G)6;�EW�5�y�*:�.�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '*B��Yq�`e�O�~�tf^�S�V:�P'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '>?[�6&��,U�21�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���̷�(o��c����pn���G�-���41y���V�q�)beU��'��I�T)C夯���e��>�]��y�"x��?l�,���g��D-���C��"��0�1�mq'B�?�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'oŸ�zs��)b�6�}Q�Z4�׋1���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '.��=�,��3|��v�E���شS�fz,�0!%�-�g3ғ'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�{���uh�JBT)0���s��#�c��u'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�-���稵�<���?!7,라`���u��&pOg�T��?��D�|��k�E��m�.�4�v�r�;׸���z��o|y��M��eFq�!bn]�ٗvֶ��"wPz�����G�nUZ#�Dciƈu
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ',=�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�(���#7J��Gm�A�Q���%RY_�k髃o���sU]��7��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '2�|���${���uqfgO��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���1�]�/2h=�T��!>��H��:?Z'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��[�A�A�GElM�S4��n?g�\�UҶQlD�������9e�ت�E'������>�4���)׳�Enlq�k���Y>8���?�Is�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�C�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'W�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�<��=0�>Y��s���|�s�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�O#�U�HS����Ǖ�U~�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'E�I�.D��&�y�l��<z$�ۥ�6�]����?�P����o�Wt��3~��l�F0�4�]MI����iM��`e����-�/�%Z!b'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'E�%~�e�fk$+.�}_'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'r!��#py%+�US#�dS��l��B�hO�aR��#��o>'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'c�T%P[�҅�^j��l���*K�+�p�ǔ>����7�M�_Ԑ?���H�F�,"d���|����\��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ǒ�W��'�.Z�I�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'k�?Y��\�(F'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '(̛dc�����ydɲY0=���f�~�fO*�a7�r-b�����:�Z�ݖ7��*X�D���E�텩�8aE�D�].NF&�MeH����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�B07!a�g����ea�q_jM=�(v�{�ڗ�!B6�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�񖀮�m��q��r/>W�C�a�4,l}2/���r���U`��3`G�7�+�wR~iu��`�M]X��:������<���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'I8�T�ŵa�z��^�zp�]�����"+�Ku)Z(W=H�r�ǿ����N'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��i���rn�La_ۏ��I��ן��N5C����v�~6���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'q�b��>�T�`�k�l��NqJ#�<�i��#�x̮�OՊQ:�P��T���V>���lP[l���L����m:FAW�6s��{�̦�������E�C-�'�P;�ٍ<(q#'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '0��T)t��su�NT���$d��iEW�v���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'jI'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'gT5�"���ny�8�e�6������M�aH�W�4:�m�˰���eCgj�����'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '4����~��4����yl�(~0Q����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'V�݊�Ժ(_1ed,޽����j��}O=['
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'e���"�@N~!S��`�E��%۪[�Fz��e�!�'���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'qP����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '˪��FE��-�t�N��pM�l(2o={�)�7ҿ+MP�f<RYo���a鑁`�nr�Ӂ��%�"�&BB�a�x��z��c��>o�a�M��#�#�L*���S��G"9�s�5��
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�d�V�A+��a'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�����+rvo��K�E��0����[��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�iW��d�WE��q��Ӣ�A8u�[�Sw�_]P�}9+�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '+Y���H�_e��z��=�\���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��'Vo��L'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����GT��z#��T���}4ͳ���l���\�&�Aռ'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�eH��7�?���%W������*S���!��^<^��[c:'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'd+��1Ǡ����|\���9��\����K���F}�>��Kxf&Mt�(k�eсr��5{`K��z����;�X5%(.�fPp�B����%�Аk���*����`�i\am�ؕW��
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ɿ)�A+�6�w�݈�#qx{�uƨ�@!��Kj[�uס�@��cª�;l��K�����q�='
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '$9�Y2���p���]�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��D�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�Y�B'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�8f0�7���ea'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ')ܕ%lT^-����'j��{��+�$�⊄��w�l���H~���,,QV�A�A�h���e�V*�bѳx��n<�<�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'p�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '-��ʆ(��'ZE�⸞'6�$��sK�]){?�r�R{4��^�T�l՗�u�%��5?���[9��!�fm�ҿD��&h���.�+k�G[�z�kh9�>�_p��1�GWzI�2PƸr�7'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�e�%?�a[S8�t�2��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Ơ�Dz��77��_$i��k"B�|�k�U@<<���۩��j������,����!5~.r��H\�Ht{F�wF��R��YW�>A�|3�%���X�;'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ';'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '?��Ҏ�b�i�r�:��dq8����B�Qȣ'
+sts3215: REFUSED EINVAL BAD_ARG unknown command ')�5���-�%���j*�"``��9)t��Y15Ĺ�pdA8�F��.Ѯ�݆h���{d7����O�LG��f8Y��Դ���m�*;�7�ѐ,�y�oS�W'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�%}I�#!k�/)�1Um�'U��[����/���YSߤ@�y��i���/�����;��o$�P�I&рׂu��pY�+�y�/W5w�đ[����7N��6�9O���7ׅԿ��
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�/�K=�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�/;��A{�r�k����)�������'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��l�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '({�u�ҵunv��ܥ�I�b��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�sW$������SrIi�ˏpL$��cX�IO�*q���J'sA�:ݡ��k��L������N)�E�,���vT��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '߬�l'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�o�嚊��$'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���\��J�<VH{���,7��E^&T�kg�%����Ȓ�q��]=cA]b�l�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�&l_�H';�W���E�,�b�{�I�I�����{��_Q+��/h�dO�c$�`��&�u�}���ː$F��a�������ӹK��ExX{�b�Ͱ��˒���@�͏"���h;>2
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���7�g|ɶ�>���#����h7��DRL����S�-|�K�Ÿ��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��@�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�?[�ި'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�aBr&a��=^�4ѡ�)�?�c<l����3f����uFFFǦ��c�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'C��!�_�]�ںK(����n�-����vIi"v����1(�tO��z�0�۾61o�h�Z���~*쌹H4�<N��H����lH���?ul���1%a��!�:���"���:hy_e(
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ',�����O|^�L|uv��\�F��~��y��i�M��ƻ�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�c�(��Y����"+�-(L��\�J煮�S�������"+Q9��x[�G$�f"���O(z�O"M�&�B�Ī'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '3,��)/�7�kN�\ʫ�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���J��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�kC��r緋�}=���c/;V����T/;[Nʜ2��8�aSÛ6�R,�f�OX�d�H�Y9~�W�5��g�9|��-$�'���;EF�_׫���ئ4c�7ǰ��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'X��o����j}�,�eݰ�>�c��p�u�&Ճ�Ӕ��S��*�e�M�F�us�vt�Q�e�5'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����ܔ$r2ƃ�����n'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ڨ�-vO�v��=���j^N�㢉��P�&l��F������t���2�3'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'J���o��k�0qw.fE�@�Z�$r������]11<=~Y+a>��aM�牓��<H.|���XU��Kc�hZZN0�`}Vj��q&u�V�aŪ.�b3)&��B��A��e���\>3?
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'K��H�`�@'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'O�_��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���u�1�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�)��W��+�wỡ��a�|��7'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���ɉ}>GuEF���[��uG$�w�q����>LB>������xۍ;�]J�a7��p3�D���o��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '����w��b�'�fvc��z�q���0(z�Ȑ<ο�udBC���t�X�N'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���%/��!oV<r4�¡"O�;��QC�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�Κ��r����Lɥg�oT^ll�"|B��L��s�q��uf��᠇�ֈm�֝��ݟ�����-�)�h|گPܿ)�r������S�c�"��|8!�\a�#���K��@�����'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��p.c'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�JE�"tO&ڝ��巹aH���K���䩏����q2N�mv*�ԏj���,���]C5�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��LNj�_��*��Ʈ7��!_�є'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�٥'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '|5���E�?�����Z�.ِi�Y5�oR�;\�Vj����Q�Ay�����)P�M�&�8�(z�xǝ�i�~�|%UN�%�SCa�J�Q2��7��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '{t)*��2b�c�Y�1(��=�1Iu�R>��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�Y���53JMt��Q����.���w��Ӵ�fSS��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�u��������T8�99#�zGAQ�E8~3��#ҼX�N<}��s�U��M|�c#��_�od>l�5Pq#l%�>�fY���NV��\W�uP����I���Ld҇m�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��"�J�ح$�0���T�W�.�YqG0P��`~��r��K��1z)k��L['
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '=����H!�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'L�>im$��nb�#6��5���0��}MRj��C�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��]�o��:"̞�#qeVh������'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ժ�������3a�iE��F�˹+���H�pu�{a![$�_v�I�W1O�-r����æ���k�,�]Cø�ad3�W���{��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��l��<a��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�2�I�x�B|Fػ�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '0D�v�>��/[j�5W���>�m�]��W�������e�*+k�%���W�c��l�!_��h9���4��|�!���RIJ���ʖ�hI��JFS$~��J�Deҧ�,@��JX�-��J�"z�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�=wR'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�4L�R؃�5y�ۀ���M���*ˡ��|u�*��W]d�*'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '5���cL'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�T����L`��+�7H���r�U�6�m�M�r��Kv~�遪�x�d'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�e@�پ{j'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'X^eɺx�J�~�ï���][��+��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'D���,���Z��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'i�����Å���d�%�N�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'T^�o��e�F'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'B-IK�챆QMNl�8�5f+u���:�D~�7&�5�~�E�͖:\�/N5�fpȻ�<l���]��G��΃���7@ck)���p_АB<�L6k�bUt�n:q+r1j+=;Ϭ�/�j#�Z��,�@�T�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'G.�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'AN'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�wr����H�0d[�&��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '>xHy^�R.4��g5�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Pk2oa["��o�����o�n���u���)"5�A{��/M�󳃚��!'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���XUg��a��k��tA!lV���C,�i�~�����D"cp]������c%�����=:J�9�~��S���˱��_���C��2R'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '?8���,�HS���Gs���g_j�/$�\�+�U���ؽXk���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'j赔k�V[�I&�^)�H�g`�l�i�e�y�ƾԔz��i�7p��4��j�&����B7����n׉H�,˺�*yሡ6�m�~���@]'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ߠV���'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��-��x�A�s�^�#j��-�y��(��@������m��Y��F����/(M$��4�w����U8E�N�M�/�9'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��҈V�e���\�Ք��N�^�&@�E���b�Eg�ʑUs.�6��;�R�6����aC�X������M���W�׌�t�s{�z�P�I�ngI0�3��<�����z\o�wYf3�>��
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'B������\�O'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�~''
+sts3215: REFUSED EINVAL BAD_ARG unknown command '3J`h>��G���C��K|`�p�t�F�ыo�D��>�K�h\�$�����q��������e�,�*�����.��߳��,>�'��d���Ħ�rb�w�7px��/���Dd>M}�q����C�
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '괨_�c��H%n'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '&1'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command ''�)�_�9>|�9W)���I���Yϐ����F�d�8ȓ�Ui��vJ�f�)�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Yu�^Hâ-YμȈ���"`y$�P-��,m!�P�Ú�'�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '>���hFļ�Ú�h�?��x��`�����ˉ�Ͻ26�/f��.�t��w�g�GJN�/Vr�)t���x��`x�!!ɱ<�sZ�p��h�?ƿ�VQehpZ�����x���k^�+m��}
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'd�ʹ���Q��CHѺm�{�W��E/=��c+d���<S'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '@�w��WqS?�$h�斑͡��ǁ��)<��#��s��1�a�c�@����B���"K�|��)P��T+�7��y����'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�!u����Zmr��i!2'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'm�&�C�&�^���Q�����s"?ta��Q'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '>�9]$T���:6��ǵ��hJ�����}�γ�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '׍"��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'b!=dE��m�d�Zб����C�~^,�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'K%�|�U��ayurb�u�!��)�I�h5��`���!<�R5�1��L��=��-�3�Ns���P����ӧ����z����F6#��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Cԉshf�#��2<��VDU'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�㩽�'��Z^f�n��SV�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '{�^z%�:'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'ncQl�w>�m]��,�S���S���K;)�??ܓ�:C�N8��Ʀ%�����i'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Y�ټ�u���k�S��{��`��ǻ%�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'Z!g�3ff��<��n\�rb��w��[�Dw��O�1���n"|���%8Й}�=�5�E@��6�&O�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�C��'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '�%d����'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '(#fH�~X�&X^��7jV��C����,�$�6�W�Х���ɦ�'
+sts3215: REFUSED EINVAL BAD_ARG unknown command '0Ǝd�`�����E���b�X���H��z&:�C�����^c���s6�G#KY�f��!��XT����^c��,�Z�:���=���1K�Š��&��V/�[�%���'�#�l�Q�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '=���jk��v����q�����M�c��O�����Z'����������%`#.֋q'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��l~PZ�/Zc)�$���d(\���+w5�vy6��=���攡گnX�1���;j+���Y[��t(gr'����S`ŭn�Ԕ�Ik\���P�.q�UdEZ�'
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '��'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'CS#�Š�����}�y������)���*�K������b��Y^z���W���J����{_'
+sts3215: REFUSED EINVAL BAD_ARG unknown command 'H��Q�C����/?�i�4�C�ւm�Ef��[XP�]m�?���R���<tgN0zH&��:g��x��+��ˆˡg���/\�����t=@{��-,J���e���/(f�����J8D2S�
+sts3215: REFUSED EINVAL BAD_ARG unknown command '���V�-��3�wD��������A�1���S�)֐Mj��^�'Jd�&$48��"!eN�.K��%��;���=3l�68���.����ʎ֏&����nF@/��&_���u�I
+sts3215: REFUSED EBUSY NOT_CONTROLLER pid 73736 is the controller
+sts3215: REFUSED EINVAL BAD_ARG unknown command '9�vv�۞�2@$}�3�A'
+sts3215: controller pid 73736 lost (fd closed / process gone): applying HOLD
+BADMSG_FAIL total 1
+== can an ordinary client (uid 100) kill the driver (it runs as uid 99)?
+kill(16393, 9) : Operation not permitted
+KILL_BY_CLIENT_FAILED
+== driver killed (SIGKILL) while the arm holds torque; slm restarts it
+sts3215: controller pid 114696 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: controller pid 114696 lost (fd closed / process gone): applying HOLD
+slog2_api: cannot connect to slogger2 server...errno=No such file or directory
+slm: Component 'sts3215' (pid 16393) terminated by uncaught signal 9
+sts3215: joint 1 shoulder_pan: torque already ON, adopted (goal 2050)
+sts3215: joint 1 shoulder_pan id 1: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 2 shoulder_lift: torque already ON, adopted (goal 2050)
+sts3215: joint 2 shoulder_lift id 2: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 3 elbow_flex: torque already ON, adopted (goal 2050)
+sts3215: joint 3 elbow_flex id 3: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 4 wrist_flex: torque already ON, adopted (goal 2050)
+sts3215: joint 4 wrist_flex id 4: model 777 limits [900,3200] present 2050 extended 2050 torque 1
+sts3215: joint 5 wrist_roll: torque already ON, adopted (goal 2000)
+sts3215: joint 5 wrist_roll id 5: model 777 limits [0,4095] present 2000 extended 2000 torque 1
+sts3215: joint 6 gripper: torque already ON, adopted (goal 2700)
+sts3215: joint 6 gripper id 6: model 777 limits [2000,3400] present 2700 extended 2700 torque 1
+sts3215: bus ready
+sts3215: attached /dev/sts3215/arm and /dev/sts3215/diag
+sts3215: running as uid 99 gid 99
+sts3215 api=1 ready=1 holding=0 simulated=1 controller=0 seq=147
+j id name           present extended  goal   min   max  load torque host flags
+1  1 shoulder_pan      2050     2050  2050   900  3200     0      1    1 -
+2  2 shoulder_lift     2050     2050  2050   900  3200     0      1    1 -
+3  3 elbow_flex        2050     2050  2050   900  3200     0      1    1 -
+4  4 wrist_flex        2050     2050  2050   900  3200     0      1    1 -
+5  5 wrist_roll        2000     2000  2000     0  4095     0      1    1 -
+6  6 gripper           2700     2700  2700  2000  3400     0      1    1 -
+last_refusal: none
+CRASHTRUTH {"t": 3.072, "joints": {"1": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}, "2": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}, "3": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}, "4": {"phys": 2050.0, "revs": 0, "mt": 2050, "target": 2050, "torque": 1, "load": 0, "status": 0, "present_reg": 2050, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}, "5": {"phys": 2000.0, "revs": 0, "mt": 2000, "target": 2000, "torque": 1, "load": 0, "status": 0, "present_reg": 2000, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}, "6": {"phys": 2700.0, "revs": 0, "mt": 2700, "target": 2700, "torque": 1, "load": 0, "status": 0, "present_reg": 2700, "jammed": false, "max_disp": 0.0, "t_load90": 0.0, "t_push20": 0.0, "max_load": 0, "t_torque_on": 3.072}}, "events": [], "auto_torque_enables": {}, "eeprom_writes": 0}
+QEMU_RUN_END
+

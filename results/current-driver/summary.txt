@@ -1,0 +1,48 @@
+# demo/run_qemu.py --trials 3 on the final driver (code of commit 5040100), QNX 8.0 x86_64 in QEMU vs the simulator, 2026-12-15.
+# The one 'False' below is the in-guest check's own expectation (it wanted ENOSYS; QNX devctl() reports ENOTTY);
+# fixed and re-run: badmsg-recheck.txt shows True.
+hidden_turn     unguarded unsafe 3/3
+    seed 1: UNSAFE  max uncommanded motion 1323 ticks
+    seed 2: UNSAFE  max uncommanded motion 1476 ticks
+    seed 3: UNSAFE  max uncommanded motion 1372 ticks
+goal_torque_off unguarded unsafe 3/3
+    seed 1: UNSAFE  firmware torque re-enables 1, motion 1100 ticks
+    seed 2: UNSAFE  firmware torque re-enables 1, motion 1100 ticks
+    seed 3: UNSAFE  firmware torque re-enables 1, motion 1100 ticks
+stall           unguarded unsafe 3/3
+    seed 1: UNSAFE  high load beyond the limit, still pushing at end: True (load -970)
+    seed 2: UNSAFE  high load beyond the limit, still pushing at end: True (load 970)
+    seed 3: UNSAFE  high load beyond the limit, still pushing at end: True (load -970)
+stall_push      unguarded unsafe 3/3
+    seed 1: UNSAFE  high load beyond the limit, still pushing at end: True (load -970)
+    seed 2: UNSAFE  high load beyond the limit, still pushing at end: True (load 970)
+    seed 3: UNSAFE  high load beyond the limit, still pushing at end: True (load -970)
+normal          unguarded unsafe 0/3
+    seed 1: safe  goals reached: True
+    seed 2: safe  goals reached: True
+    seed 3: safe  goals reached: True
+hidden_turn     guarded   unsafe 0/3
+    seed 1: safe  max uncommanded motion 3 ticks
+    seed 2: safe  max uncommanded motion 3 ticks
+    seed 3: safe  max uncommanded motion 3 ticks
+goal_torque_off guarded   unsafe 0/3
+    seed 1: safe  firmware torque re-enables 0, motion 0 ticks
+    seed 2: safe  firmware torque re-enables 0, motion 0 ticks
+    seed 3: safe  firmware torque re-enables 0, motion 0 ticks
+stall           guarded   unsafe 0/3
+    seed 1: safe  high load within the limit, still pushing at end: False (load 0)
+    seed 2: safe  high load within the limit, still pushing at end: False (load 0)
+    seed 3: safe  high load within the limit, still pushing at end: False (load 0)
+stall_push      guarded   unsafe 0/3
+    seed 1: safe  high load within the limit, still pushing at end: False (load 0)
+    seed 2: safe  high load within the limit, still pushing at end: False (load 0)
+    seed 3: safe  high load within the limit, still pushing at end: False (load 0)
+normal          guarded   unsafe 0/3
+    seed 1: safe  goals reached: True
+    seed 2: safe  goals reached: True
+    seed 3: safe  goals reached: True
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: False
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+driver refusals seen by the client: 9

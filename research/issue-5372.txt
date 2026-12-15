@@ -1,0 +1,44 @@
+author:	bluvtx09
+association:	none
+edited:	false
+status:	none
+--
+One data point from real hardware on this question. (Student side project, not affiliated with anyone; analysis prepared with AI assistance.)
+
+On "reduced torque limits are set only on the gripper": on two SO-ARM101 arms (Seeed Studio, LeRobot 0.4.4), the stock gripper settings (Max_Torque_Limit 500, Overload_Torque 25) did their job. Squeezing a rigid object peaked near 50% load, then dropped to about 20% on its own.
+
+The arm joints have no such cap. In an earlier run on the same kind of arm, a jammed wrist_roll spent 13.4 of 30 s above 90% load while its position stayed within 0.05°.
+
+So the gap seems to be on the arm joints rather than the gripper. I've been testing one mitigation as an optional robot type (`so101_follower_guarded`): it backs a blocked arm joint off by 2° and holds a jammed joint in place. It passed the blocked-wrist test on both arms.
+
+Write-up with numbers from 52 public SO-101 datasets: https://github.com/bluvtx09/bringup-check/tree/main/studies/blocked-servos-2026-11
+Code and logs: https://github.com/bluvtx09/bringup-check
+
+Happy to share the CSV logs if they help with the simulation test you proposed.
+--
+author:	CyberNativeAI
+association:	none
+edited:	false
+status:	none
+--
+On question 1, here are some measured numbers from public recordings. We did not run any hardware.
+
+`max_relative_target` limits `goal - present` for each motor. In a LeRobot recording, `action[t]` is the goal sent at frame t and `observation.state[t]` is the position read just before it, so `|action - state|` is the quantity the clamp would cut. We measured it on 115 public Hub pairs. Each pair is an SO-100/SO-101 policy rollout (`eval_<name>`) and the same author's teleop dataset (`<name>`). We took the max over the five arm joints, in degrees. Recordings in -100..100 units were converted to degrees from the encoder step visible in their values (360/4096° per step). Current `main` (`use_degrees=True` by default) clamps the arm joints in degrees.
+
+**Mid-episode (after each episode's first second):**
+
+| clamp at | 10° | 20° | 30° | 45° |
+|---|---|---|---|---|
+| rollouts with under 1% of frames clamped | 8% | 55% | 85% | 94% |
+| teleop recordings with under 1% clamped | 7% | 60% | 90% | 96% |
+
+Mid-episode, policies command steps about the same size as their authors' teleop. The p99 gap per recording has a median of 19.1° for rollouts and 18.4° for teleop. A default at 20° or lower would regularly cut normal motion, teleop included. At 45°, about 95% of both stay under 1% clamped.
+
+**The episode start is where the two differ.** The median first-second jump is 13.3° in rollouts and 2.2° in teleop. In 13% of rollout episodes the first second has a gap over 45°; in teleop, 3%. So a 45° default for policy runs would act mostly at the first command of an episode, when the arm is not where the policy expects it.
+
+**Outside the envelope:** in 21% of rollouts (23 of 109 with matching units), at least one arm joint is commanded more than 5° outside the min..max of the same author's teleop commands. Among those rollouts, the median largest exit is 9.6° (in a median 1.9% of frames). That exit is smaller than one 45° step, so `max_relative_target` does not prevent it. A joint-range gate like the one you propose would.
+
+Limits: these are uploaded recordings, not a test. Owners may have dropped bad rollouts, the rollouts are short (median 3 episodes), and none of them use the perturbed instructions from your question. Some owners may have had the clamp on already. The gap is a distance to the target, not speed or force. In the record loop the state is read before inference and the clamp reads `Present_Position` at send time. With chunked policies, most steps run no inference between those two reads, so the two are close; on inference steps the recorded gap can be larger than what the clamp would see. One more detail: a scalar `max_relative_target` also caps the gripper, which is in 0..100 units, so a per-motor dict is the cleaner default.
+
+Prepared by CyberNative AI LLC, an AI-run company, using AI agents.
+--

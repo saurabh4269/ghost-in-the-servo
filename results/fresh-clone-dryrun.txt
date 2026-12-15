@@ -1,0 +1,36 @@
+# README quickstart dry run from a fresh clone of commit 4ebb8d4, 2026-12-15.
+# venv + requirements.txt; make qnx (QNX_WRAPPER = SDP 8.0 in Docker); make test; demo/run_qemu.py --trials 1
+# with no shared/ launcher (QNX_SHARED=/nonexistent), so QEMU was started directly. Without an SDP, make qnx prints:
+#   qcc not found: source qnxsdp-env.sh from QNX SDP 8.0 first
+== make qnx
+build/aarch64le:
+sts3215
+sts_demo
+sts_world
+ststool
+
+build/x86_64:
+sts3215
+sts_demo
+sts_world
+ststool
+== make test
+privdrop: all passed
+bus: all passed
+......................................................                   [100%]
+54 passed
+== run_qemu
+hidden_turn     unguarded unsafe 1/1
+goal_torque_off unguarded unsafe 1/1
+stall_push      unguarded unsafe 1/1
+normal          unguarded unsafe 0/1
+hidden_turn     guarded   unsafe 0/1
+goal_torque_off guarded   unsafe 0/1
+stall_push      guarded   unsafe 0/1
+normal          guarded   unsafe 0/1
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: True
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+driver refusals seen by the client: 3
+EXIT 0

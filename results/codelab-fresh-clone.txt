@@ -1,0 +1,70 @@
+# docs/CODELAB.md fresh-reader pass, 2026-12-15: every command run as written from a fresh clone (env -i, stock
+# python3 3.9 venv per the CODELAB set-up step; the SDP via QNX_WRAPPER in place of a sourced qnxsdp-env.sh).
+# Clone of f9a4e6e for the host commands; of a772773 (cutb_plot fix) for cutb_plot and the QNX commands.
+
+== make host && build/host/test_codec
+codec: all passed
+== python -m pytest sim
+22 passed in 22.63s
+== build/host/test_devctl
+devctl: all passed (8 commands at every boundary, 2000000 random, 499071 unknown dcmds)
+== make qnx (no SDP)
+make: *** [qnx] Error 1
+== cutb_plot --gif
+                right: SAFE: backed off, load 0% at the end
+    out/cutb/stall.png out/cutb/stall.gif
+stall_push seed 1 missing in a trace   <- FAILED here; fixed in a772773 (now finds trace-push-*), re-run: all 5 scenarios, exit 0
+goal_torque_off.gif
+goal_torque_off.png
+hidden_turn.gif
+hidden_turn.png
+stall.gif
+stall.png
+
+== make qnx
+sts3215
+sts_demo
+sts_world
+ststool
+== python demo/run_qemu.py --trials 3
+hidden_turn     unguarded unsafe 3/3
+goal_torque_off unguarded unsafe 3/3
+stall           unguarded unsafe 3/3
+stall_push      unguarded unsafe 3/3
+normal          unguarded unsafe 0/3
+hidden_turn     guarded   unsafe 0/3
+goal_torque_off guarded   unsafe 0/3
+stall           guarded   unsafe 0/3
+stall_push      guarded   unsafe 0/3
+normal          guarded   unsafe 0/3
+raw bus denied to uid 100: True
+malformed client messages refused, driver still answering: True
+8 clients racing for CLAIM, exactly one wins: True
+driver runs as non-root: True | uid 100 client cannot kill it: True
+driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS
+driver refusals seen by the client: 9
+== python demo/run_qemu.py --mode rehearse
+sts3215: controller pid 6 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: one-shot client pid 6 done: control released, its goals stand
+api 1 flags 0x1 seq 55 controller 0
+j id name           present extended  goal   min   max  load flags
+1  1 shoulder_pan      2107     2050  2107   900  3200     0 0x0003
+2  2 shoulder_lift     2050     2050  2050   900  3200     0 0x0003
+3  3 elbow_flex        2050     2050  2050   900  3200     0 0x0003
+4  4 wrist_flex        2050     2050  2050   900  3200     0 0x0003
+5  5 wrist_roll        2000     2000  2000     0  4095     0 0x0003
+6  6 gripper           2700     2700  2700  2000  3400     0 0x0003
+refusals:
+== STEP 6.4 range refusal
+sts3215: controller pid 6 claimed (heartbeat 0 ms, on_loss HOLD)
+sts3215: REFUSED ERANGE GOAL_RANGE joint 1 shoulder_pan: goal 99999 outside [900,3200] (lerobot #3585)
+sts3215: one-shot client pid 6 done: control released, its goals stand
+REFUSED as expected
+last_refusal: ERANGE GOAL_RANGE joint 1 shoulder_pan: goal 99999 outside [900,3200] (lerobot #3585)
+== STEP 6.5 controller death
+sts3215: controller pid 552968 claimed (heartbeat 200 ms, on_loss HOLD)
+sts3215: controller pid 552968 lost (heartbeat missed): applying HOLD
+== STEP 6.6 only the driver reaches the bus
+/dev/ser2: Permission denied
+QEMU_RUN_END
+
