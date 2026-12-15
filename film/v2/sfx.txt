@@ -1,0 +1,20 @@
+coin | 1.2 | arcade coin dropped into a coin slot, metallic clink, followed by a bright 8-bit credit chime
+bell | 1.5 | boxing ring bell, one sharp ding, bright and close
+blip | 0.5 | one short 8-bit square wave blip, retro arcade menu beep
+whine | 1.8 | small hobby servo motor whining fast and rising in pitch, mechanical gears
+clunk | 0.8 | heavy metallic clunk of a robot arm slamming into its hard stop
+lifelost | 1.6 | retro 8-bit chiptune descending arpeggio, life lost, short and sad
+blocked | 1.0 | 8-bit chiptune shield block, bright metallic clang hit
+stinger | 2.5 | big 80s synth power chord stab with slap-back echo, retro arcade title hit
+tapestop | 1.0 | tape stop effect, synth music slowing down abruptly to silence
+strain | 6.0 | low electric motor straining under heavy load, steady buzzing hum
+buzzer | 1.0 | 8-bit wrong answer buzzer, harsh and short
+crtoff | 1.2 | old CRT television switching off, high whine collapsing with an electric zap
+crton | 1.5 | old CRT television switching on, static crackle and rising hum
+ding | 0.8 | bright arcade bell ding, success
+theremin | 1.6 | spooky theremin swoop, ghostly wobble
+enter | 0.5 | a single mechanical keyboard key press, close
+jingle | 3.0 | short 8-bit chiptune victory fanfare jingle
+chime | 1.6 | detuned music box twinkle, mysterious secret
+deny | 0.5 | short 8-bit error beep, denied
+whoosh | 0.8 | quick airy whoosh, fast swing

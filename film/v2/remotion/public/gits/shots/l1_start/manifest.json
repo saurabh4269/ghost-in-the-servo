@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 3,
+  "every": 1,
+  "written": 3,
+  "pattern": "f_%05d.jpg",
+  "ext": "jpg",
+  "start": 0,
+  "source": "index.html",
+  "query": "level=1&at=start",
+  "feedAt": null,
+  "atStart": 0,
+  "atSpeed": 1,
+  "created": "2026-12-15T17:44:25.770Z"
+}

@@ -1,0 +1,847 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 107.5,
+ "background": "#0a061c",
+ "fonts": [
+  {
+   "family": "Press Start 2P",
+   "src": "gits/ui/press-start-2p-latin.woff2"
+  },
+  {
+   "family": "VT323",
+   "src": "gits/ui/vt323-latin.woff2"
+  }
+ ],
+ "video": [
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 0.0,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 1.0,
+   "dur": 8.8,
+   "from": 0.0
+  },
+  {
+   "type": "custom",
+   "kind": "flip",
+   "start": 9.65,
+   "dur": 0.3,
+   "props": {}
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1_end",
+   "start": 9.8,
+   "dur": 1.8,
+   "from": 0.0,
+   "rate": 0.0001
+  },
+  {
+   "type": "custom",
+   "kind": "stinger",
+   "start": 9.8,
+   "dur": 1.8,
+   "props": {
+    "text": "GHOST IN THE SERVO",
+    "dim": 0.6
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 11.6,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 12.6,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 13.6,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 14.6,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 15.6,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 16.6,
+   "dur": 0.6999999999999993,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 17.3,
+   "dur": 6.9,
+   "from": 1.4
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 19.3,
+   "dur": 1.9,
+   "props": {
+    "text": "SERVO SAYS 2120 \u00b7 SERVO THINKS 6216",
+    "tone": "neutral",
+    "variant": "data"
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 21.3,
+   "dur": 2.9,
+   "props": {
+    "text": "LEROBOT #5324 \u00b7 #3585 \u00b7 #5372 \u00b7 REPORTED BY SO-101 OWNERS",
+    "tone": "neutral",
+    "variant": "data"
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 24.2,
+   "dur": 6.6,
+   "from": 8.3,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.035,
+    "x": 0.25,
+    "y": 0.6
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 30.8,
+   "dur": 7.8,
+   "from": 9.0,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.035,
+    "x": 0.75,
+    "y": 0.6
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "stinger",
+   "start": 31.5,
+   "dur": 2.2,
+   "props": {
+    "text": "NEVER LET THE PLAYER BE THE REFEREE",
+    "dim": 0.55,
+    "size": 40,
+    "y": 500
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 34.0,
+   "dur": 2.6,
+   "props": {
+    "text": "sts3215: running as uid 99 gid 99",
+    "tone": "neutral",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 36.8,
+   "dur": 1.8,
+   "props": {
+    "text": "sts_demo: unguarded mode needs -u <raw bus device>: Permission denied",
+    "tone": "red",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l2",
+   "start": 38.6,
+   "dur": 7.4,
+   "from": 0.9
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 42.4,
+   "dur": 3.6,
+   "props": {
+    "text": "sts3215: REFUSED EPERM GOAL_TORQUE_OFF joint 2 shoulder_lift: torque is off by host intent; goal 244 would re-enable it in firmware (lerobot #3585)",
+    "tone": "red",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l3",
+   "start": 46.0,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l3",
+   "start": 47.0,
+   "dur": 14.0,
+   "from": 0.0
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 49.4,
+   "dur": 2.4,
+   "props": {
+    "text": "policy process 49162: sigstop",
+    "tone": "neutral",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 57.0,
+   "dur": 3.6,
+   "props": {
+    "text": "sts3215: controller pid 49162 lost (heartbeat missed): applying HOLD",
+    "tone": "green",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l4",
+   "start": 61.0,
+   "dur": 10.6,
+   "from": 0.0
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 66.5,
+   "dur": 3.5,
+   "props": {
+    "text": "policy kept pushing: 63 goal writes refused",
+    "tone": "red",
+    "variant": "log"
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "flip",
+   "start": 71.44999999999999,
+   "dur": 0.3,
+   "props": {}
+  },
+  {
+   "type": "custom",
+   "kind": "console",
+   "start": 71.6,
+   "dur": 15.400000000000006,
+   "props": {
+    "lines": [
+     {
+      "at": 1.8,
+      "text": "== can an ordinary client (uid 100) kill the driver (it runs as uid 99)?",
+      "tone": "header"
+     },
+     {
+      "at": 3.3,
+      "text": "kill(16393, 9) : Operation not permitted",
+      "tone": "red"
+     },
+     {
+      "at": 5.9,
+      "text": "== driver killed (SIGKILL) while the arm holds torque; slm restarts it",
+      "tone": "header"
+     },
+     {
+      "at": 7.4,
+      "text": "slm: Component 'sts3215' (pid 16393) terminated by uncaught signal 9",
+      "tone": "red"
+     },
+     {
+      "at": 9.6,
+      "text": "sts3215: joint 1 shoulder_pan: torque already ON, adopted (goal 2050)",
+      "tone": "adopted"
+     },
+     {
+      "at": 9.8,
+      "text": "sts3215: joint 2 shoulder_lift: torque already ON, adopted (goal 2050)",
+      "tone": "adopted"
+     },
+     {
+      "at": 10.0,
+      "text": "sts3215: joint 3 elbow_flex: torque already ON, adopted (goal 2050)",
+      "tone": "adopted"
+     },
+     {
+      "at": 10.2,
+      "text": "sts3215: joint 4 wrist_flex: torque already ON, adopted (goal 2050)",
+      "tone": "adopted"
+     },
+     {
+      "at": 10.4,
+      "text": "sts3215: joint 5 wrist_roll: torque already ON, adopted (goal 2000)",
+      "tone": "adopted"
+     },
+     {
+      "at": 10.6,
+      "text": "sts3215: joint 6 gripper: torque already ON, adopted (goal 2700)",
+      "tone": "adopted"
+     },
+     {
+      "at": 13.5,
+      "text": "driver SIGKILL under slm: restarted True, torque adopted True, all joints still torqued True, max motion 0 ticks -> PASS",
+      "tone": "pass"
+     }
+    ],
+    "redAt": 3.3,
+    "offAt": 7.8,
+    "onAt": 9.3,
+    "greenAt": 9.6,
+    "passAt": 13.5
+   }
+  },
+  {
+   "type": "custom",
+   "kind": "flip",
+   "start": 86.85,
+   "dur": 0.3,
+   "props": {}
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/scores",
+   "start": 87.0,
+   "dur": 9.4,
+   "from": 0.0
+  },
+  {
+   "type": "custom",
+   "kind": "strip",
+   "start": 92.6,
+   "dur": 3.6,
+   "props": {
+    "text": "NORMAL MOVES \u00b7 GOALS REACHED \u00b7 STOCK 3/3 \u00b7 /DEV/STS3215 3/3",
+    "tone": "neutral",
+    "variant": "data",
+    "y": 880
+   }
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 96.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 97.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 98.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 99.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 100.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 101.4,
+   "dur": 1.0,
+   "from": 0.0
+  },
+  {
+   "type": "frames",
+   "dir": "gits/shots/l1",
+   "start": 102.4,
+   "dur": 0.19999999999998863,
+   "from": 0.0
+  },
+  {
+   "type": "custom",
+   "kind": "flip",
+   "start": 102.44999999999999,
+   "dur": 0.3,
+   "props": {}
+  },
+  {
+   "type": "custom",
+   "kind": "endcard",
+   "start": 102.6,
+   "dur": 4.9,
+   "props": {
+    "title": "GHOST IN THE SERVO",
+    "sub": "/DEV/STS3215 \u00b7 A QNX 8.0 DRIVER FOR THE SO-101 ARM",
+    "line": "YOUR CODE CAN CRASH. THE ARM STAYS PUT.",
+    "url": "github.com/saurabh4269/ghost-in-the-servo"
+   }
+  }
+ ],
+ "voice": {
+  "dir": "gits/vo",
+  "cues": [
+   {
+    "id": "c01",
+    "at": 0.05
+   },
+   {
+    "id": "c02",
+    "at": 3.15
+   },
+   {
+    "id": "c03",
+    "at": 5.55
+   },
+   {
+    "id": "c04",
+    "at": 8.5
+   },
+   {
+    "id": "c05",
+    "at": 9.95
+   },
+   {
+    "id": "c06",
+    "at": 11.8
+   },
+   {
+    "id": "c07",
+    "at": 17.7
+   },
+   {
+    "id": "c08",
+    "at": 24.3
+   },
+   {
+    "id": "c09",
+    "at": 30.9
+   },
+   {
+    "id": "c10",
+    "at": 38.7
+   },
+   {
+    "id": "c11",
+    "at": 42.75
+   },
+   {
+    "id": "c12",
+    "at": 46.6
+   },
+   {
+    "id": "c13",
+    "at": 50.8
+   },
+   {
+    "id": "c14",
+    "at": 57.0
+   },
+   {
+    "id": "c15",
+    "at": 61.2
+   },
+   {
+    "id": "c16",
+    "at": 71.8
+   },
+   {
+    "id": "c17",
+    "at": 75.0
+   },
+   {
+    "id": "c18",
+    "at": 78.8
+   },
+   {
+    "id": "c19",
+    "at": 87.2
+   },
+   {
+    "id": "c20",
+    "at": 92.6
+   },
+   {
+    "id": "c21",
+    "at": 96.6
+   },
+   {
+    "id": "c22",
+    "at": 100.1
+   },
+   {
+    "id": "c23",
+    "at": 103.0
+   }
+  ],
+  "captions": false
+ },
+ "music": [
+  {
+   "src": "gits/music/bed.wav",
+   "start": 9.8,
+   "end": 49.4,
+   "from": 0.0,
+   "volume": 0.32,
+   "fadeIn": 0.05,
+   "fadeOut": 0.25,
+   "loop": true
+  },
+  {
+   "src": "gits/music/bed.wav",
+   "start": 56.8,
+   "end": 71.6,
+   "from": 40.0,
+   "volume": 0.32,
+   "fadeIn": 0.1,
+   "fadeOut": 0.3,
+   "loop": true
+  },
+  {
+   "src": "gits/music/bonus.wav",
+   "start": 71.6,
+   "end": 79.4,
+   "from": 0.0,
+   "volume": 0.3,
+   "fadeIn": 0.05,
+   "fadeOut": 0.1,
+   "loop": true
+  },
+  {
+   "src": "gits/music/bonus.wav",
+   "start": 80.9,
+   "end": 87.0,
+   "from": 8.0,
+   "volume": 0.3,
+   "fadeIn": 0.2,
+   "fadeOut": 0.3,
+   "loop": true
+  },
+  {
+   "src": "gits/music/bed.wav",
+   "start": 87.0,
+   "end": 107.5,
+   "from": 60.0,
+   "volume": 0.32,
+   "fadeIn": 0.3,
+   "fadeOut": 2.0,
+   "loop": true
+  }
+ ],
+ "sfx": [
+  {
+   "src": "gits/sfx/coin.wav",
+   "at": 0.0,
+   "volume": 0.6,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/bell.wav",
+   "at": 0.45,
+   "volume": 0.45,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 1.0,
+   "volume": 0.35,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 2.0,
+   "volume": 0.35,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/whine.wav",
+   "at": 3.0,
+   "volume": 0.55,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/whoosh.wav",
+   "at": 3.5,
+   "volume": 0.5,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/clunk.wav",
+   "at": 4.3,
+   "volume": 0.6,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/lifelost.wav",
+   "at": 5.6,
+   "volume": 0.55,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blocked.wav",
+   "at": 5.65,
+   "volume": 0.6,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/stinger.wav",
+   "at": 9.8,
+   "volume": 0.38,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/enter.wav",
+   "at": 17.15,
+   "volume": 0.6,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/chime.wav",
+   "at": 18.4,
+   "volume": 0.45,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 30.2,
+   "volume": 0.45,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 32.3,
+   "volume": 0.4,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/theremin.wav",
+   "at": 39.5,
+   "volume": 0.5,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/lifelost.wav",
+   "at": 42.1,
+   "volume": 0.45,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blocked.wav",
+   "at": 42.15,
+   "volume": 0.5,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/strain.wav",
+   "at": 48.9,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/tapestop.wav",
+   "at": 49.0,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/lifelost.wav",
+   "at": 56.8,
+   "volume": 0.5,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blocked.wav",
+   "at": 56.85,
+   "volume": 0.55,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 66.65,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 66.9,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 67.15,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 67.4,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/lifelost.wav",
+   "at": 70.1,
+   "volume": 0.5,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/blocked.wav",
+   "at": 70.15,
+   "volume": 0.55,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/buzzer.wav",
+   "at": 74.9,
+   "volume": 0.5,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/crtoff.wav",
+   "at": 79.35,
+   "volume": 0.6,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/crton.wav",
+   "at": 80.85,
+   "volume": 0.55,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 81.2,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 81.4,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 81.60000000000001,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 81.8,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 82.0,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 82.2,
+   "volume": 0.3,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/ding.wav",
+   "at": 85.1,
+   "volume": 0.6,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/blip.wav",
+   "at": 87.7,
+   "volume": 0.4,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/deny.wav",
+   "at": 88.6,
+   "volume": 0.35,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/jingle.wav",
+   "at": 94.95,
+   "volume": 0.45,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/enter.wav",
+   "at": 98.75,
+   "volume": 0.6,
+   "duck": true
+  },
+  {
+   "src": "gits/sfx/stinger.wav",
+   "at": 102.6,
+   "volume": 0.38,
+   "duck": false
+  },
+  {
+   "src": "gits/sfx/coin.wav",
+   "at": 105.6,
+   "volume": 0.5,
+   "duck": true
+  }
+ ],
+ "duck": {
+  "db": -11,
+  "attack": 0.15,
+  "release": 0.4
+ }
+}

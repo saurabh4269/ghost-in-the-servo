@@ -24,7 +24,7 @@ bring-up checklist (`HARDWARE-BRINGUP.md`) is written but has not been run.
 
 ## Links
 - Repo: `<repo URL>` (Apache-2.0)
-- Video: `<YouTube URL>` (1:52)
+- Video: `<YouTube URL>` (1:48)
 - Codelab: `docs/CODELAB.md` in the repo
 
 ## About the project

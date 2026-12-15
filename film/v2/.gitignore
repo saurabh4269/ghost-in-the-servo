@@ -1,0 +1,18 @@
+# Film v2: only the small source files are tracked (scripts, notes, captions, Remotion source and
+# timeline JSON). The film itself, renders, captured frames, audio, voice takes, logs and
+# node_modules stay local; the film is uploaded separately.
+*
+!*/
+!.gitignore
+!*.md
+!*.py
+!*.sh
+!*.srt
+!*.txt
+!*.json
+!*.ts
+!*.tsx
+node_modules/
+# Voice takes and auditions: generated caches.
+vo/*/
+voice-audition/

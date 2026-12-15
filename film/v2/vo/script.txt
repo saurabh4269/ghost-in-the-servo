@@ -1,0 +1,24 @@
+# Ghost in the Servo, film v2 final VO. Voice: Andrew - Fifties Announcer (p0Gik0TBCfzjohLCb7Mr), eleven_v3.
+c01: [clears throat] Red corner… STOCK! Green corner… the driver!
+c02: One tiny nudge, and… whoa, whoa, WHOA!
+c03: [laughs] 116 degrees. By itself!
+c04: Green corner? Didn't budge.
+c05: [excited] Ghost… in the servo!
+c06: Rewind. Past midnight. You nudge your robot arm to free a wire… hit run.
+c07: But the servo kept a secret: one whole extra turn, hidden away. Real owners hit this. Two more traps like it, too.
+c08: [sighs] Every program driving the arm has to dodge every trap. And when it crashes? Its checks crash with it.
+c09: Same code, both corners. But green has a referee. House rule: never let the player be the referee. The referee? A Q-N-X driver that owns the bus. Your code can't even touch it.
+c10: The motors are off… and it moves anyway!
+c11: [laughs] Spooky. [hiccup] Oop, excuse me. Green corner: nope.
+c12: Level three. Your code shoves into a block… [whispers] and freezes.
+c13: Twist: the ghost was never in the servo. It's your code. Frozen… and still pushing.
+c14: The driver heard the heartbeat stop… and let go.
+c15: Level four. Code's alive, and shoving. The driver backs it off… and says no. Sixty-three times.
+c16: [excited] Bonus round! Can your code kill the referee?
+c17: Not, uh… permitted. [laughs] Fine. We'll do it ourselves.
+c18: Signal nine. [coughs] Pardon me. And… it's back. Six motors, still holding. Arm moved: zero.
+c19: Twelve rounds each. Driver: twelve safe. Stock: zero. Game over, pal.
+c20: Oh, and normal moves? Three for three.
+c21: So go on. Nudge the joint. Hit run. Go get a coffee.
+c22: Your code can crash. The arm stays put.
+c23: [excited] Ghost in the Servo.
